@@ -15,14 +15,14 @@ pnpm dev
 pnpm build
 ```
 
-Cloudflare Workers Builds settings:
+Cloudflare Pages settings:
 
-- Connected repository: `rufl/dinxlabs-website`, branch `main`
+- Framework preset: Astro
 - Build command: `pnpm build`
-- Deploy command: `npx wrangler deploy`
+- Build output directory: `dist`
 - Node.js version: `22`
 
-The site is static. `wrangler.toml` deploys `dist` as Worker static assets; it does not need a server adapter or a Pages project.
+The site is static and needs no server adapter. `wrangler.toml` also supports `wrangler pages deploy dist` when deploying from CI.
 
 ## Routes
 
