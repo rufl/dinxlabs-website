@@ -26,8 +26,10 @@ Run `pnpm preview --host 127.0.0.1` for local inspection.
 `wrangler.toml` targets the separate Worker
 `dinxlabs-website-preview-6075d325`, with no custom-domain routes or production
 bindings. Do not change its name to `dinxlabs-website` or add `dinxlabs.org`
-routes. GitHub Actions only validates the build; production must not be
-replaced by publishing this branch.
+routes. The package name also uses this preview identity because the Cloudflare
+CLI can infer its target from `package.json` instead of `wrangler.toml`.
+GitHub Actions only validates the build; production must not be replaced by
+publishing this branch.
 
 The existing `/dinxadm/` source is retained but its CMS authentication is not
 configured. Those files were not part of the recovered production deployment.
