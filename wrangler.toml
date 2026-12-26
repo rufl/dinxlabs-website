@@ -1,5 +1,6 @@
-# Preview only: never attach dinxlabs.org routes or production bindings here.
-name = "dinxlabs-website-preview-6075d325"
+# Production target used by Cloudflare Workers Builds on main.
+# Domain routes remain managed in Cloudflare, not by this file.
+name = "dinxlabs-website"
 compatibility_date = "2026-12-20"
 workers_dev = true
 # Required by Cloudflare Workers Builds' isolated branch-preview command.
@@ -8,3 +9,8 @@ previews = {}
 [assets]
 directory = "./dist"
 html_handling = "auto-trailing-slash"
+
+# Explicit target for manual review deployments; never uses production routes.
+[env.review]
+name = "dinxlabs-website-preview-6075d325"
+workers_dev = true
