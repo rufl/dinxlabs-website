@@ -6,10 +6,19 @@ const { title, description, lang = 'pt-BR' } = Astro.props;
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('dinx-theme');
+        const theme = stored === 'dark' || stored === 'light'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#101114" />
-    <link rel="icon" type="image/svg+xml" href="/dinx-ray-mark.svg" />
+    <link rel="icon" type="image/png" href="/dinx-logo.png" />
     <link rel="canonical" href={Astro.url.href} />
     <title>{title}</title>
   </head>

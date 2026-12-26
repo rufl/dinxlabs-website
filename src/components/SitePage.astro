@@ -1,43 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Flag from './Flag.astro';
 import Icon from './Icon.astro';
-import { languages, tools } from '../data/site';
+import { languages, toolCategories, toolCategoryLabels, toolFormats, toolOrigins, toolRepositories, toolTagLabels, tools } from '../data/site';
 
 const { locale, copy } = Astro.props;
-const downloadUrl = 'https://github.com/rufl/DINX/releases/download/alpha-latest/dinx-latest-x86_64.iso';
-const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.17';
+const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.19/dinx-0.1.0-alpha.19-x86_64.iso';
+const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.19';
 const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
 const githubUrl = 'https://github.com/rufl/DINX';
 const gallery = [
-  { label: copy.galleryLabels[0], title: 'RediWM desktop', src: 'https://rediwm.redios.org/desktop-images/blackout/RediWM_Dock_Cropped.png', alt: 'RediWM desktop with the DINX dock and a dark visual theme' },
-  { label: copy.galleryLabels[1], title: 'Files, sem labirinto', src: 'https://rediwm.redios.org/assets/file-manager.png', alt: 'RediWM file manager with breadcrumb navigation and a places sidebar' },
-  { label: copy.galleryLabels[2], title: 'Terminal, com espaço', src: 'https://rediwm.redios.org/desktop-images/dark/RediWM_Terminal_Cropped.png', alt: 'RediWM terminal window with tabs' },
-  { label: copy.galleryLabels[3], title: 'Configurações, legíveis', src: 'https://rediwm.redios.org/assets/settings.png', alt: 'RediWM settings screen with categories and red accent sliders' }
+  { label: copy.galleryLabels[0], title: copy.galleryTitles[0], src: '/rediwm-files.png', alt: copy.galleryAlts[0] },
+  { label: copy.galleryLabels[1], title: copy.galleryTitles[1], src: '/rediwm-terminal.png', alt: copy.galleryAlts[1] },
+  { label: copy.galleryLabels[2], title: copy.galleryTitles[2], src: '/rediwm-settings.png',
+ alt: copy.galleryAlts[2] }
+
 ];
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={copy.lang}>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="DINX Linux — início">
-        <img src="/dinx-wordmark-compact.svg" alt="DINX" width="84" height="38" />
-        <span>LINUX</span>
+      <a class="brand" href="/" aria-label={copy.brandHomeLabel}>
+        <img src="/dinx-linux-logo.svg" alt="DINX Linux" width="110" height="61" />
       </a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
+      <nav class="desktop-nav" aria-label={copy.primaryNavLabel}>
         <a href="#tools">{copy.nav.tools}</a>
         <a href="#inside">{copy.nav.screenshots}</a>
         <a href="#why">{copy.nav.about}</a>
       </nav>
       <div class="header-actions">
-        <div class="language-switcher" aria-label="Escolha o idioma">
-          {languages.map((language) => (
-            <a class:list={['language-link', locale === language.code && 'active']} href={language.href} aria-current={locale === language.code ? 'page' : undefined}>{language.label}</a>
-          ))}
-        </div>
+        <details class="language-picker">
+          <summary class="control-button" aria-label={copy.languagePickerLabel} title={copy.languagePickerLabel}>
+            <Icon name="globe" size={17} />
+            <span class="sr-only">{copy.languagePickerLabel}</span>
+            <Icon name="chevron" size={14} />
+          </summary>
+          <div class="language-menu">
+            {languages.map((language) => (
+              <a class:list={['language-link', locale === language.code && 'active']} href={language.href} aria-current={locale === language.code ? 'page' : undefined}>{language.label}</a>
+            ))}
+          </div>
+        </details>
+        <button class="control-button theme-toggle" type="button" data-theme-toggle aria-label={copy.themeToggleLabel} title={copy.themeToggleLabel} data-theme-label-light={copy.themeLightLabel} data-theme-label-dark={copy.themeDarkLabel}>
+          <span data-theme-icon="light"><Icon name="sun" size={17} /></span>
+          <span data-theme-icon="dark"><Icon name="moon" size={17} /></span>
+          <span class="sr-only">{copy.themeToggleLabel}</span>
+        </button>
         <a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{copy.nav.download}</a>
       </div>
       <details class="mobile-menu">
-        <summary aria-label="Abrir menu"><Icon name="menu" size={22} /></summary>
-        <nav aria-label="Navegação móvel">
+        <summary aria-label={copy.menuOpenLabel}><Icon name="menu" size={22} /></summary>
+        <nav aria-label={copy.mobileNavLabel}>
           <a href="#tools">{copy.nav.tools}</a>
           <a href="#inside">{copy.nav.screenshots}</a>
           <a href="#why">{copy.nav.about}</a>
@@ -65,37 +78,29 @@ const gallery = [
             <div class="hero-glow"></div>
             <div class="orb orb-one"></div>
             <div class="orb orb-two"></div>
-            <div class="desktop-card">
-              <div class="window-chrome"><span></span><span></span><span></span><b>dinx / home</b><i><Icon name="spark" size={13} /></i></div>
-              <div class="desktop-card-body">
-                <div class="desktop-sidebar"><span class="active"></span><span></span><span></span><span></span></div>
-                <div class="desktop-content">
-                  <div class="desktop-topline"><strong>RediWM</strong><small>ready</small></div>
-                  <div class="desktop-art"><div class="art-sun"></div><div class="art-horizon"></div><div class="art-grid"></div></div>
-                  <div class="desktop-status"><span>creative session</span><span>0.7% idle cpu</span><span>01 process</span></div>
-                </div>
-              </div>
+            <div class="hero-screenshot-frame">
+              <img class="hero-screenshot" src="/dinx-desktop-screenshot.jpg" alt={copy.heroScreenshotAlt} width="1280" height="757" />
             </div>
             <div class="release-card">
-              <div class="release-card-top"><span class="status-pulse"></span><span>{copy.releaseLabel}</span><a href={releaseUrl} aria-label="Abrir detalhes da release"><Icon name="external" size={16} /></a></div>
+              <div class="release-card-top"><span class="status-pulse"></span><span>{copy.releaseLabel}</span><a href={releaseUrl} aria-label={copy.releaseDetailsLabel}><Icon name="external" size={16} /></a></div>
               <strong>{copy.releaseVersion}</strong>
               <div class="release-meta"><span>{copy.releaseDate}</span><span>{copy.releaseSize}</span></div>
               <div class="release-rule"></div>
               <p>{copy.releaseNote}</p>
               <a class="release-download" href={downloadUrl}>{copy.releaseCta}<Icon name="arrow" size={17} /></a>
             </div>
-            <div class="hero-label hero-label-top">ARTIX + DINIT</div>
-            <div class="hero-label hero-label-bottom">MADE FOR SECOND LIVES</div>
+            <div class="hero-label hero-label-top">{copy.heroLabelTop}</div>
+            <div class="hero-label hero-label-bottom">{copy.heroLabelBottom}</div>
           </div>
         </div>
       </section>
 
-      <section class="metric-strip" aria-label="Resumo da DINX">
+      <section class="metric-strip" aria-label={copy.metricsLabel}>
         {copy.metrics.map((metric, index) => <div class:list={['metric', index === 1 && 'metric-accent']}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
       </section>
 
       <section class="statement section-pad" id="why">
-        <div class="statement-mark"><img src="/dinx-ray-mark.svg" alt="" width="120" height="120" /></div>
+        <div class="statement-mark"><img src="/dinx-logo.png" alt="DINX" width="120" height="120" /></div>
         <div class="statement-copy">
           <p class="eyebrow">{copy.originEyebrow}</p>
           <h2>{copy.statement}</h2>
@@ -108,12 +113,51 @@ const gallery = [
           <div><p class="eyebrow">{copy.toolsEyebrow}</p><h2>{copy.toolsTitle.split('\n').map((line) => <span>{line}</span>)}</h2></div>
           <div class="section-heading-side"><p>{copy.toolsText}</p><a class="text-link" href={githubUrl}>{copy.toolsCta}<Icon name="arrow" size={18} /></a></div>
         </div>
-        <div class="tools-grid">
+        <p class="tools-availability"><strong>{copy.toolsAvailabilityLabel}</strong> {copy.toolsAvailability}</p>
+        <div class="tool-formats" aria-labelledby="tool-formats-title">
+          <div class="tool-formats-heading">
+            <div><p class="eyebrow">{copy.toolsFormatsEyebrow}</p><h3 id="tool-formats-title">{copy.toolsFormatsTitle}</h3></div>
+            <p>{copy.toolsFormatsText}</p>
+          </div>
+          <div class="tool-format-list">
+            {toolFormats.map((item) => (
+              <button class="tool-format" type="button" data-format-tone={item.tone} data-tool-target={item.tool} aria-label={`${copy.toolsFormatsActionLabel} ${item.format}: ${item.tool}`}>
+                <span class="tool-format-dot" aria-hidden="true"></span>
+                <strong>{item.format}</strong>
+                <span>{item.tool}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="tools-toolbar">
+          <div class="tool-group-tabs" role="group" aria-label={copy.toolsGroupLabel}>
+            <button class="tool-group-tab active" type="button" data-tool-filter="all" aria-pressed="true">{copy.toolsFullSuite}</button>
+            {toolCategories.map((category) => (
+              <button class="tool-group-tab" type="button" data-tool-filter={category} aria-pressed="false">{toolCategoryLabels[category]?.[locale] ?? category}</button>
+            ))}
+          </div>
+          <div class="tool-carousel-controls">
+            <button class="tool-carousel-button" type="button" data-tool-prev aria-label={copy.toolsPreviousLabel}><Icon name="arrow" size={18} /></button>
+            <button class="tool-carousel-button" type="button" data-tool-next aria-label={copy.toolsNextLabel}><Icon name="arrow" size={18} /></button>
+          </div>
+        </div>
+        <div class="tool-carousel" data-tool-carousel>
           {tools.map((tool, index) => (
-            <article class:list={['tool-card', `tool-card-${index + 1}`]}>
-              <div class="tool-card-head"><span class="tool-mark">{tool.mark}</span><span class="tool-category">{tool.category}</span><span class="tool-arrow"><Icon name="arrow" size={17} /></span></div>
-              <div class="tool-card-body"><h3>{tool.name}</h3><p>{tool.description[locale]}</p></div>
-              <div class="tool-card-foot"><span class:list={['tool-tag', `tag-${tool.tag}`]}>{tool.tag}</span><span class="tool-index">0{index + 1}</span></div>
+            <article class:list={['tool-card', `tool-card-${index + 1}`]} data-tool-category={tool.category} data-tool-name={tool.name}>
+              <div class="tool-card-head">
+                <span class="tool-logo">
+                  {tool.logo === '/dinx-ray-mark.svg'
+                    ? <span class="tool-logo-monogram" aria-hidden="true">{tool.mark}</span>
+                    : <img src={tool.logo} alt="" width="28" height="28" loading="lazy" />}
+                </span>
+                <span class="tool-category">{toolCategoryLabels[tool.category]?.[locale] ?? tool.category}</span>
+                <span class="tool-arrow"><Icon name="arrow" size={17} /></span>
+              </div>
+              <div class="tool-card-body">
+                <h3><a class="tool-name-link" href={toolRepositories[tool.name]} target="_blank" rel="noreferrer">{tool.name}</a><Flag code={toolOrigins[tool.name].code} label={`${copy.originLabel}: ${toolOrigins[tool.name].label}`} /></h3>
+                {tool.description && <p>{tool.description[locale]}</p>}
+              </div>
+              <div class="tool-card-foot"><span class:list={['tool-tag', `tag-${tool.tag}`]}>{toolTagLabels[tool.tag]?.[locale] ?? tool.tag}</span><span class="tool-index">{String(index + 1).padStart(2, '0')}</span></div>
             </article>
           ))}
         </div>
@@ -152,9 +196,79 @@ const gallery = [
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand"><img src="/dinx-wordmark-compact.svg" alt="DINX" width="78" height="34" /><span>Linux para uma segunda vida.</span></div>
+      <div class="footer-brand"><img src="/dinx-logo.png" alt="DINX" width="34" height="34" /><span>{copy.footerBrand}</span></div>
       <p>{copy.footerNote}</p>
-      <div class="footer-links"><a href={githubUrl}><Icon name="github" size={16} />GitHub</a><a href={releaseUrl}>Releases</a><a href={installUrl}>{copy.footerLinks[2]}</a></div>
+      <p class="footer-curated">{copy.footerCuratedBefore} <a class="footer-flag-link" href="https://github.com/rufl" target="_blank" rel="noreferrer" aria-label={`${copy.footerGithubLabel} — ${copy.footerFlagBrazil}`}><svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={copy.footerFlagBrazil}><rect width="18" height="12" rx="1" fill="#009c3b" /><path d="M9 1.2 16.2 6 9 10.8 1.8 6Z" fill="#ffdf00" /><circle cx="9" cy="6" r="2.35" fill="#002776" /><path d="M6.9 5.35c1.25-.35 2.45-.25 3.6.3" fill="none" stroke="#fff" stroke-width=".35" /></svg></a> {copy.footerCuratedBetween} <svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={copy.footerFlagPortugal}><rect width="18" height="12" rx="1" fill="#f5f5f5" /><path d="M0 0h7.2v12H0Z" fill="#046a38" /><path d="M7.2 0h10.8v12H7.2Z" fill="#da291c" /><circle cx="7.2" cy="6" r="1.75" fill="#f6c344" /></svg>.</p>
+
+      <div class="footer-links"><a href={githubUrl}><Icon name="github" size={16} />{copy.footerLinks[0]}</a><a href={releaseUrl}>{copy.footerLinks[1]}</a><a href={installUrl}>{copy.footerLinks[2]}</a></div>
     </footer>
   </div>
 </BaseLayout>
+
+<script>
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeIcons = document.querySelectorAll('[data-theme-icon]');
+
+  const syncThemeControl = () => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    themeIcons.forEach((icon) => {
+      icon.toggleAttribute('hidden', isDark ? icon.getAttribute('data-theme-icon') === 'light' : icon.getAttribute('data-theme-icon') === 'dark');
+    });
+    const lightThemeLabel = themeToggle?.getAttribute('data-theme-label-light') ?? 'Use light theme';
+    const darkThemeLabel = themeToggle?.getAttribute('data-theme-label-dark') ?? 'Use dark theme';
+    themeToggle?.setAttribute('aria-label', isDark ? lightThemeLabel : darkThemeLabel);
+    themeToggle?.setAttribute('title', isDark ? lightThemeLabel : darkThemeLabel);
+  };
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem('dinx-theme', nextTheme);
+    syncThemeControl();
+  });
+
+  syncThemeControl();
+</script>
+
+<script>
+  const toolCarousel = document.querySelector('[data-tool-carousel]');
+  const toolCards = Array.from(document.querySelectorAll('[data-tool-category]'));
+  const toolFilters = Array.from(document.querySelectorAll('[data-tool-filter]'));
+  const toolStep = () => toolCarousel?.querySelector('.tool-card')?.getBoundingClientRect().width ?? 300;
+
+  const filterTools = (category) => {
+    toolCards.forEach((card) => {
+      card.hidden = category !== 'all' && card.getAttribute('data-tool-category') !== category;
+    });
+    toolFilters.forEach((filter) => {
+      filter.classList.toggle('active', filter.getAttribute('data-tool-filter') === category);
+      filter.setAttribute('aria-pressed', String(filter.getAttribute('data-tool-filter') === category));
+    });
+    toolCarousel?.scrollTo({ left: 0, behavior: 'smooth' });
+  };
+
+  toolFilters.forEach((filter) => {
+    filter.addEventListener('click', () => filterTools(filter.getAttribute('data-tool-filter') ?? 'all'));
+  });
+
+  const toolFormatButtons = Array.from(document.querySelectorAll('[data-tool-target]'));
+  toolFormatButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const targetName = button.getAttribute('data-tool-target');
+      const targetCard = toolCards.find((card) => card.getAttribute('data-tool-name') === targetName);
+      if (!targetCard || !toolCarousel) return;
+
+      filterTools(targetCard.getAttribute('data-tool-category') ?? 'all');
+      toolFormatButtons.forEach((formatButton) => formatButton.setAttribute('aria-pressed', String(formatButton === button)));
+      toolCards.forEach((card) => card.classList.remove('is-targeted'));
+
+      requestAnimationFrame(() => {
+        toolCarousel.scrollTo({ left: Math.max(0, targetCard.offsetLeft - 4), behavior: 'smooth' });
+        targetCard.classList.add('is-targeted');
+      });
+    });
+  });
+
+  document.querySelector('[data-tool-prev]')?.addEventListener('click', () => toolCarousel?.scrollBy({ left: -(toolStep() + 14), behavior: 'smooth' }));
+  document.querySelector('[data-tool-next]')?.addEventListener('click', () => toolCarousel?.scrollBy({ left: toolStep() + 14, behavior: 'smooth' }));
+</script>

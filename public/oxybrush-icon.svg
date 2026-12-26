@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>OxyBrush</title>
+  <defs>
+    <linearGradient id="oxybrush-gradient" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ec4899"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" fill="#050505" stroke="url(#oxybrush-gradient)" stroke-width="4"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="m16 24 16-9 16 9v17l-16 9-16-9Z"/>
+    <path d="m16 24 16 9 16-9M32 33v17"/>
+  </g>
+</svg>

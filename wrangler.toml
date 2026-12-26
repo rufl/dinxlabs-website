@@ -1,3 +1,8 @@
-name = "dinxlabs-website"
+# Preview only: never attach dinxlabs.org routes or production bindings here.
+name = "dinxlabs-website-preview-6075d325"
 compatibility_date = "2026-12-20"
-pages_build_output_dir = "./dist"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"
