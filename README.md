@@ -31,6 +31,9 @@ CLI can infer its target from `package.json` instead of `wrangler.toml`.
 GitHub Actions only validates the build; production must not be replaced by
 publishing this branch.
 
+The empty `previews` block enables Cloudflare Workers Builds' branch-preview
+command without adding production bindings or domain routes.
+
 The existing `/dinxadm/` source is retained but its CMS authentication is not
 configured. Those files were not part of the recovered production deployment.
 

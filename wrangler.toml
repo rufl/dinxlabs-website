@@ -2,6 +2,8 @@
 name = "dinxlabs-website-preview-6075d325"
 compatibility_date = "2026-12-20"
 workers_dev = true
+# Required by Cloudflare Workers Builds' isolated branch-preview command.
+previews = {}
 
 [assets]
 directory = "./dist"
