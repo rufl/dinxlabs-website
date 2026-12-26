@@ -3,9 +3,9 @@ import SitePage from '../components/SitePage.astro';
 import { copy, locales } from '../data/site';
 
 export function getStaticPaths() {
-  return locales.map((locale) => ({
-    params: { lang: locale.toLowerCase() },
-    props: { locale }
+  return locales.map(({ slug, code }) => ({
+    params: { lang: slug },
+    props: { locale: code === 'en' ? 'en' : code }
   }));
 }
 
