@@ -246,7 +246,6 @@ export const toolOrigins: Record<string, { code: string; label: string }> = {
   'Paint.software': { code: 'globe', label: 'Univers4craft — país não declarado' },
   Tenacity: { code: 'us', label: 'Estados Unidos — Carnegie Mellon University' },
   Amberol: { code: 'gb', label: 'Reino Unido — GNOME / Emmanuele Bassi' },
-  'Tinycorder': { code: 'us', label: 'Estados Unidos' },
   Kdenlive: { code: 'de', label: 'Alemanha — KDE' },
   Inkscape: { code: 'us', label: 'Estados Unidos — fundadores do projeto' },
   'Video Trimmer': { code: 'ru', label: 'Rússia — Ivan Molodetskikh' },
