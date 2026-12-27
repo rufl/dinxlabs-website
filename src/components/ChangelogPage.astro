@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { changelogTitle, changelogDescription, releases } from '../data/changelog';
+import { languages, locales } from '../data/site';
+
+const { locale } = Astro.props;
+
+// compute slug for locale (pt-br, pt-pt, es, en-us)
+function slugForLocale(locale: string): string {
+  const lang = locales.find((l) => l.code === locale);
+  return lang ? lang.slug : 'pt-br';
+}
+
+// changelog href per locale: pt-BR → /changelog, others → /<slug>/changelog
+const changelogHref = slugForLocale(locale) === 'pt-br' ? '/changelog' : `/${slugForLocale(locale)}/changelog`;
+
+---
+
+<BaseLayout
+  title={changelogTitle[locale]}
+  description={changelogDescription[locale]}
+  lang={locale}
+>
+  <article class="changelog">
+    <h1>{changelogTitle[locale]}</h1>
+
+    {releases.map((release) => (
+      <section>
+        <header>
+          <h2>v{release.version}</h2>
+          <time datetime={release.date.en}>{release.date[locale]}</time>
+          <p><strong>{release.tag}</strong></p>
+        </header>
+
+        {release.sections.map((section) => (
+          <div>
+            <h3>{section.title[locale]}</h3>
+            <ul>
+              {section.items.map((item) => (
+                <li>{item[locale]}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {release.isoBytes && (
+          <p><strong>{release.isoBytes[locale]}</strong></p>
+        )}
+      </section>
+    ))}
+  </article>
+</BaseLayout>

@@ -2,13 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Flag from './Flag.astro';
 import Icon from './Icon.astro';
-import { languages, toolCategories, toolCategoryLabels, toolFormats, toolOrigins, toolRepositories, toolTagLabels, tools } from '../data/site';
+import { languages, locales, toolCategories, toolCategoryLabels, toolFormats, toolOrigins, toolRepositories, toolTagLabels, tools } from '../data/site';
 
 const { locale, copy } = Astro.props;
-const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.19/dinx-0.1.0-alpha.19-x86_64.iso';
-const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.19';
+const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso';
+const checksumUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso.sha512';
+const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.20';
 const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
 const githubUrl = 'https://github.com/rufl/DINX';
+const changelogSlug = locales.find((l) => l.code === locale)?.slug ?? 'pt-br';
+const changelogHref = locale === 'pt-BR' ? '/changelog' : `/${changelogSlug}/changelog`;
 const gallery = [
   { label: copy.galleryLabels[0], title: copy.galleryTitles[0], src: '/rediwm-files.png', alt: copy.galleryAlts[0] },
   { label: copy.galleryLabels[1], title: copy.galleryTitles[1], src: '/rediwm-terminal.png', alt: copy.galleryAlts[1] },
@@ -27,6 +30,7 @@ const gallery = [
         <a href="#tools">{copy.nav.tools}</a>
         <a href="#inside">{copy.nav.screenshots}</a>
         <a href="#why">{copy.nav.about}</a>
+        <a href={changelogHref}>{copy.nav.changelog}</a>
       </nav>
       <div class="header-actions">
         <details class="language-picker">
@@ -54,6 +58,7 @@ const gallery = [
           <a href="#tools">{copy.nav.tools}</a>
           <a href="#inside">{copy.nav.screenshots}</a>
           <a href="#why">{copy.nav.about}</a>
+          <a href={changelogHref}>{copy.nav.changelog}</a>
           <a href={downloadUrl}>{copy.nav.download}</a>
         </nav>
       </details>
@@ -88,6 +93,7 @@ const gallery = [
               <div class="release-rule"></div>
               <p>{copy.releaseNote}</p>
               <a class="release-download" href={downloadUrl}>{copy.releaseCta}<Icon name="arrow" size={17} /></a>
+              <a class="release-download" href={checksumUrl}>{copy.checksumCta}<Icon name="arrow" size={17} /></a>
             </div>
             <div class="hero-label hero-label-top">{copy.heroLabelTop}</div>
             <div class="hero-label hero-label-bottom">{copy.heroLabelBottom}</div>
