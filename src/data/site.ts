@@ -261,13 +261,11 @@ export const toolOrigins: Record<string, { code: string; label: string }> = {
   'Pi Coding Agent': { code: 'at', label: 'Áustria — Mario Zechner' },
   Sessions: { code: 'gb', label: 'Reino Unido — GNOME / Emmanuele Bassi' },
   LocalSend: { code: 'de', label: 'Alemanha' },
-  DeskVNCViewer: { code: 'us', label: 'Estados Unidos — Ripeflow, Virgínia' },
-  Tailscale: { code: 'ca', label: 'Canadá — Toronto' },
-  TailRemote: { code: 'gb', label: 'Reino Unido — Lewis Orton' },
-  DucksDrive: { code: 'br', label: 'Brasil — Rio Grande/RS' },
   Arandu: { code: 'br', label: 'Brasil' },
   'Por-AI': { code: 'br', label: 'Brasil' },
-  Tauridium: { code: 'fr', label: 'França — Mathieu Vedie' },
+  Atrium: { code: 'us', label: 'Estados Unidos — useatrium' },
+  Tinycorder: { code: 'us', label: 'Estados Unidos — 25Dark25' },
+  'Open Audio Editor': { code: 'us', label: 'Estados Unidos — glenwrhodes' },
   Pori: { code: 'globe', label: 'Seafoam Labs — país não declarado' }
 };
 
@@ -298,14 +296,11 @@ export const toolRepositories: Record<string, string> = {
   'Pi Coding Agent': 'https://github.com/earendil-works/pi',
   Sessions: 'https://github.com/pojntfx/sessions',
   LocalSend: 'https://github.com/localsend/localsend',
-  DeskVNCViewer: 'https://github.com/psmux/DeskVNC',
-  Tailscale: 'https://github.com/tailscale/tailscale',
-  TailRemote: 'https://github.com/LewisOrton/tailremote',
-  DucksDrive: 'https://github.com/Patopatetico2-lab/ducksdrive',
   Arandu: 'https://github.com/fredconex/Arandu',
   'Por-AI': 'https://github.com/narayanls/por-ai',
-  Tauridium: 'https://github.com/Gizmo091/Tauridium',
-  Pori: 'https://github.com/Seafoam-Labs/Pori'
+  Atrium: 'https://github.com/useatrium/atrium',
+  Pori: 'https://github.com/Seafoam-Labs/Pori',
+  'Open Audio Editor': 'https://github.com/glenwrhodes/open-audio-editor'
 };
 
 export const copy = {
