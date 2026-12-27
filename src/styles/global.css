@@ -303,3 +303,72 @@ html[data-theme='dark'] .release-card { background: rgba(38,38,38,.92); border-c
 html[data-theme='dark'] .release-card p { color: #d4d4d4; }
 html[data-theme='dark'] .release-rule { background: rgba(255,255,255,.16); }
 html[data-theme='dark'] .orb-two { border-color: rgba(255,255,255,.25); }
+
+.changelog {
+    max-width: var(--max-width);
+    margin: 0 auto 80px;
+    padding: 0 24px;
+}
+
+.changelog h1 {
+    font-size: 36px;
+    margin-bottom: 24px;
+    color: var(--coral-dark);
+}
+
+.changelog h2 {
+    font-size: 28px;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    color: var(--coral-dark);
+}
+
+.changelog h3 {
+    font-size: 22px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    color: var(--coral-dark);
+}
+
+.changelog ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.changelog ul li {
+    margin-bottom: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.changelog ul li strong {
+    color: var(--coral-dark);
+    font-weight: 500;
+}
+
+.changelog p {
+    margin: 16px 0 24px;
+    color: var(--muted);
+}
+
+.changelog p strong {
+    color: var(--coral-dark);
+}
+
+.changelog .changelog-footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--muted);
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.changelog .changelog-footer a {
+    color: var(--coral-dark);
+    text-decoration: underline;
+}
+
+.changelog .changelog-footer p {
+    margin: 0;
+}

@@ -1,6 +1,6 @@
 ---
 import ChangelogPage from '../../components/ChangelogPage.astro';
-import { locales } from '../../data/site';
+import { copy, locales } from '../../data/site';
 
 export function getStaticPaths() {
   return locales.map(({ slug, code }) => ({
@@ -11,4 +11,4 @@ export function getStaticPaths() {
 
 const { locale } = Astro.props;
 ---
-<ChangelogPage locale={locale} />
+<ChangelogPage locale={locale} copy={copy[locale]} />

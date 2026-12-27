@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { changelogTitle, changelogDescription, releases } from '../data/changelog';
+import Icon from './Icon.astro';
 import { languages, locales } from '../data/site';
+import { changelogTitle, changelogDescription, releases } from '../data/changelog';
 
-const { locale } = Astro.props;
+const { locale, copy } = Astro.props;
 
 // compute slug for locale (pt-br, pt-pt, es, en-us)
 function slugForLocale(locale: string): string {
@@ -13,6 +14,10 @@ function slugForLocale(locale: string): string {
 
 // changelog href per locale: pt-BR → /changelog, others → /<slug>/changelog
 const changelogHref = slugForLocale(locale) === 'pt-br' ? '/changelog' : `/${slugForLocale(locale)}/changelog`;
+const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso';
+const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.20';
+const githubUrl = 'https://github.com/rufl/DINX';
+const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
 
 ---
 
@@ -21,32 +26,114 @@ const changelogHref = slugForLocale(locale) === 'pt-br' ? '/changelog' : `/${slu
   description={changelogDescription[locale]}
   lang={locale}
 >
-  <article class="changelog">
-    <h1>{changelogTitle[locale]}</h1>
-
-    {releases.map((release) => (
-      <section>
-        <header>
-          <h2>v{release.version}</h2>
-          <time datetime={release.date.en}>{release.date[locale]}</time>
-          <p><strong>{release.tag}</strong></p>
-        </header>
-
-        {release.sections.map((section) => (
-          <div>
-            <h3>{section.title[locale]}</h3>
-            <ul>
-              {section.items.map((item) => (
-                <li>{item[locale]}</li>
-              ))}
-            </ul>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label={copy.brandHomeLabel}>
+        <img src="/dinx-linux-logo.svg" alt="DINX Linux" width="110" height="61" />
+      </a>
+      <nav class="desktop-nav" aria-label={copy.primaryNavLabel}>
+        <a href="#tools">{copy.nav.tools}</a>
+        <a href="#inside">{copy.nav.screenshots}</a>
+        <a href="#why">{copy.nav.about}</a>
+        <a href={changelogHref}>{copy.nav.changelog}</a>
+      </nav>
+      <div class="header-actions">
+        <details class="language-picker">
+          <summary class="control-button" aria-label={copy.languagePickerLabel} title={copy.languagePickerLabel}>
+            <Icon name="globe" size={17} />
+            <span class="sr-only">{copy.languagePickerLabel}</span>
+            <Icon name="chevron" size={14} />
+          </summary>
+          <div class="language-menu">
+            {languages.map((language) => (
+              <a class:list={['language-link', locale === language.code && 'active']} href={language.href} aria-current={locale === language.code ? 'page' : undefined}>{language.label}</a>
+            ))}
           </div>
-        ))}
+        </details>
+        <button class="control-button theme-toggle" type="button" data-theme-toggle aria-label={copy.themeToggleLabel} title={copy.themeToggleLabel} data-theme-label-light={copy.themeLightLabel} data-theme-label-dark={copy.themeDarkLabel}>
+          <span data-theme-icon="light"><Icon name="sun" size={17} /></span>
+          <span data-theme-icon="dark"><Icon name="moon" size={17} /></span>
+          <span class="sr-only">{copy.themeToggleLabel}</span>
+        </button>
+        <a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{copy.nav.download}</a>
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label={copy.menuOpenLabel}><Icon name="menu" size={22} /></summary>
+        <nav aria-label={copy.mobileNavLabel}>
+          <a href="#tools">{copy.nav.tools}</a>
+          <a href="#inside">{copy.nav.screenshots}</a>
+          <a href="#why">{copy.nav.about}</a>
+          <a href={changelogHref}>{copy.nav.changelog}</a>
+          <a href={downloadUrl}>{copy.nav.download}</a>
+        </nav>
+      </details>
+    </header>
 
-        {release.isoBytes && (
-          <p><strong>{release.isoBytes[locale]}</strong></p>
-        )}
-      </section>
-    ))}
-  </article>
+    <main>
+      <article class="changelog">
+        <h1>{changelogTitle[locale]}</h1>
+
+        {releases.map((release) => (
+          <section>
+            <header>
+              <h2>v{release.version}</h2>
+              <time datetime={release.date.en}>{release.date[locale]}</time>
+              <p><strong>{release.tag}</strong></p>
+            </header>
+
+            {release.sections.map((section) => (
+              <div>
+                <h3>{section.title[locale]}</h3>
+                <ul>
+                  {section.items.map((item) => (
+                    <li>{item[locale]}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {release.isoBytes && (
+              <p><strong>{release.isoBytes[locale]}</strong></p>
+            )}
+          </section>
+        ))}
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="/dinx-logo.png" alt="DINX" width="34" height="34" /><span>{copy.footerBrand}</span></div>
+      <p>{copy.footerNote}</p>
+      <p class="footer-curated">{copy.footerCuratedBefore} <a class="footer-flag-link" href="https://github.com/rufl" target="_blank" rel="noreferrer" aria-label={`${copy.footerGithubLabel} — ${copy.footerFlagBrazil}`}><svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={copy.footerFlagBrazil}><rect width="18" height="12" rx="1" fill="#009c3b" /><path d="M9 1.2 16.2 6 9 10.8 1.8 6Z" fill="#ffdf00" /><circle cx="9" cy="6" r="2.35" fill="#002776" /><path d="M6.9 5.35c1.25-.35 2.45-.25 3.6.3" fill="none" stroke="#fff" stroke-width=".35" /></svg></a> {copy.footerCuratedBetween} <svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={copy.footerFlagPortugal}><rect width="18" height="12" rx="1" fill="#f5f5f5" /><path d="M0 0h7.2v12H0Z" fill="#046a38"></path><path d="M7.2 0h10.8v12H7.2Z" fill="#da291c"></path><circle cx="7.2" cy="6" r="1.75" fill="#f6c344"></circle></svg>.</p>
+      <div class="footer-links">
+        <a href={githubUrl}><Icon name="github" size={16} />{copy.footerLinks[0]}</a>
+        <a href={releaseUrl}>{copy.footerLinks[1]}</a>
+        <a href={installUrl}>{copy.footerLinks[2]}</a>
+      </div>
+    </footer>
+  </div>
 </BaseLayout>
+
+<script>
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeIcons = document.querySelectorAll('[data-theme-icon]');
+
+  const syncThemeControl = () => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    themeIcons.forEach((icon) => {
+      icon.toggleAttribute('hidden', isDark ? icon.getAttribute('data-theme-icon') === 'light' : icon.getAttribute('data-theme-icon') === 'dark');
+    });
+    const lightThemeLabel = themeToggle?.getAttribute('data-theme-label-light') ?? 'Use light theme';
+    const darkThemeLabel = themeToggle?.getAttribute('data-theme-label-dark') ?? 'Use dark theme';
+    themeToggle?.setAttribute('aria-label', isDark ? lightThemeLabel : darkThemeLabel);
+    themeToggle?.setAttribute('title', isDark ? lightThemeLabel : darkThemeLabel);
+  };
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem('dinx-theme', nextTheme);
+    syncThemeControl();
+  });
+
+  syncThemeControl();
+</script>

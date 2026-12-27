@@ -1,4 +1,5 @@
 ---
 import ChangelogPage from '../components/ChangelogPage.astro';
+import { copy } from '../data/site';
 ---
-<ChangelogPage locale="pt-BR" />
+<ChangelogPage locale="pt-BR" copy={copy['pt-BR']} />
