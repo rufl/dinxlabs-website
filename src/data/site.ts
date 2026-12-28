@@ -35,7 +35,7 @@ export const tools: Array<{
     category: 'Workflow',
     tag: 'tools',
     mark: 'H',
-    logo: '/dinx-ray-mark.svg',
+    logo: '/hoptodesk-icon.png',
     description: localized('Aplicativo de acesso remoto e suporte para conectar-se a outros computadores.', 'Aplicação de acesso remoto e suporte para ligar a outros computadores.', 'Aplicación de acceso remoto y soporte para conectarse a otros equipos.', 'Remote desktop access and support client for connecting to other computers.')
   },
   {
@@ -43,7 +43,7 @@ export const tools: Array<{
     category: 'Workflow',
     tag: 'tools',
     mark: 'F',
-    logo: '/dinx-ray-mark.svg',
+    logo: '/formportal-icon.png',
     description: localized('Instale, abra, atualize e reverta aplicativos da família Form.', 'Instale, abra, atualize e reverta aplicações da família Form.', 'Instala, abre, actualiza y revierte aplicaciones de la familia Form.', 'Install, open, update and roll back Form family apps.')
   },
   {
@@ -51,7 +51,7 @@ export const tools: Array<{
     category: '3D',
     tag: 'create',
     mark: 'C',
-    logo: '/dinx-ray-mark.svg',
+    logo: '/craft-launcher-icon.svg',
     description: localized('Launcher ArtCraft para instalar e iniciar aplicativos do conjunto Craft App Suite.', 'Launcher ArtCraft para instalar e iniciar aplicações do conjunto Craft App Suite.', 'Lanzador ArtCraft para instalar e iniciar aplicaciones de Craft App Suite.', 'ArtCraft Launcher for installing and launching Craft App Suite applications.')
   },
   {
@@ -59,7 +59,7 @@ export const tools: Array<{
     category: 'Desktop & Tools',
     tag: 'tools',
     mark: 'G',
-    logo: '/dinx-ray-mark.svg',
+    logo: '/gparted-icon.svg',
     description: localized('Editor gráfico de partições para criar, reorganizar e redimensionar partições de disco.', 'Editor gráfico de partições para criar, reorganizar e redimensionar partições de disco.', 'Editor gráfico de particiones para crear, reorganizar y redimensionar particiones de disco.', 'Graphical partition editor for creating, reorganizing and resizing disk partitions.')
   },
   {
@@ -67,7 +67,7 @@ export const tools: Array<{
     category: 'Desktop & Tools',
     tag: 'tools',
     mark: 'O',
-    logo: '/dinx-ray-mark.svg',
+    logo: '/octopi-icon.svg',
     description: localized('Gestor gráfico de pacotes para sistemas Arch Linux e derivados.', 'Gestor gráfico de pacotes para sistemas Arch Linux e derivados.', 'Gestor gráfico de paquetes para sistemas Arch Linux y derivados.', 'Graphical package manager for Arch Linux systems and derivatives.')
   },
   {
@@ -75,34 +75,9 @@ export const tools: Array<{
     category: 'Desktop & Tools',
     tag: 'tools',
     mark: 'F',
-    logo: '/dinx-ray-mark.svg',
+    logo: '/firewall-config-icon.svg',
     description: localized('Interface gráfica para configurar o firewalld e gerir zonas e serviços de rede.', 'Interface gráfica para configurar o firewalld e gerir zonas e serviços de rede.', 'Interfaz gráfica para configurar firewalld y gestionar zonas y servicios de red.', 'Graphical interface for configuring firewalld and managing network zones and services.')
   },
-  {
-    name: 'Network Connections',
-    category: 'Desktop & Tools',
-    tag: 'tools',
-    mark: 'N',
-    logo: '/dinx-ray-mark.svg',
-    description: localized('Editor gráfico das ligações de rede do NetworkManager.', 'Editor gráfico das ligações de rede do NetworkManager.', 'Editor gráfico de conexiones de red de NetworkManager.', 'Graphical editor for NetworkManager connections.')
-  },
-  {
-    name: 'Pavucontrol-Qt',
-    category: 'Áudio',
-    tag: 'sound',
-    mark: 'P',
-    logo: '/dinx-ray-mark.svg',
-    description: localized('Controla dispositivos, aplicações, reprodução e gravação de áudio através do PipeWire/PulseAudio.', 'Controla dispositivos, aplicações, reprodução e gravação de áudio através do PipeWire/PulseAudio.', 'Controla dispositivos, aplicaciones, reproducción y grabación de audio mediante PipeWire/PulseAudio.', 'Manage audio devices, applications, playback and recording through PipeWire/PulseAudio.')
-  },
-  {
-    name: 'Fastfetch',
-    category: 'Desktop & Tools',
-    tag: 'tools',
-    mark: 'F',
-    logo: '/dinx-ray-mark.svg',
-    description: localized('Ferramenta de terminal que apresenta informações do sistema com saída configurável.', 'Ferramenta de terminal que apresenta informações do sistema com saída configurável.', 'Herramienta de terminal que muestra información del sistema con salida configurable.', 'Terminal utility that displays system information with configurable output.')
-  },
-
   {
     name: 'RediWM',
     category: 'Desktop & Tools',
@@ -304,9 +279,7 @@ export const toolOrigins: Record<string, { code: string; label: string }> = {
   GParted: { code: 'globe', label: 'Projeto internacional — país não declarado' },
   Octopi: { code: 'globe', label: 'Projeto internacional — país não declarado' },
   'Firewall Config': { code: 'globe', label: 'Projeto firewalld — país não declarado' },
-  'Network Connections': { code: 'globe', label: 'Projeto NetworkManager — país não declarado' },
-  'Pavucontrol-Qt': { code: 'globe', label: 'Projeto LXQt — país não declarado' },
-  Fastfetch: { code: 'globe', label: 'Projeto comunitário — país não declarado' },
+
   RediWM: { code: 'nz', label: 'Nova Zelândia — Auckland' },
   Godot: { code: 'ar', label: 'Argentina' },
   Pixelorama: { code: 'gr', label: 'Grécia — Orama Interactive' },
@@ -346,9 +319,6 @@ export const toolRepositories: Record<string, string> = {
   GParted: 'https://gparted.org/',
   Octopi: 'https://github.com/aarnt/octopi',
   'Firewall Config': 'https://github.com/firewalld/firewall-config',
-  'Network Connections': 'https://gitlab.freedesktop.org/NetworkManager/NetworkManager',
-  'Pavucontrol-Qt': 'https://github.com/lxqt/pavucontrol-qt',
-  Fastfetch: 'https://github.com/fastfetch-cli/fastfetch',
   RediWM: 'https://github.com/oxydizer/rediwm',
   Godot: 'https://github.com/godotengine/godot',
   Pixelorama: 'https://github.com/Orama-Interactive/Pixelorama',
