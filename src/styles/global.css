@@ -305,70 +305,29 @@ html[data-theme='dark'] .release-rule { background: rgba(255,255,255,.16); }
 html[data-theme='dark'] .orb-two { border-color: rgba(255,255,255,.25); }
 
 .changelog {
-    max-width: var(--max-width);
-    margin: 0 auto 80px;
-    padding: 0 24px;
+  max-width: var(--max-width);
+  margin: 40px auto 80px;
+  padding: 0 24px;
 }
-
-.changelog h1 {
-    font-size: 36px;
-    margin-bottom: 24px;
-    color: var(--coral-dark);
-}
-
-.changelog h2 {
-    font-size: 28px;
-    margin-top: 32px;
-    margin-bottom: 12px;
-    color: var(--coral-dark);
-}
-
-.changelog h3 {
-    font-size: 22px;
-    margin-top: 24px;
-    margin-bottom: 12px;
-    color: var(--coral-dark);
-}
-
-.changelog ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.changelog ul li {
-    margin-bottom: 12px;
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.changelog ul li strong {
-    color: var(--coral-dark);
-    font-weight: 500;
-}
-
-.changelog p {
-    margin: 16px 0 24px;
-    color: var(--muted);
-}
-
-.changelog p strong {
-    color: var(--coral-dark);
-}
-
-.changelog .changelog-footer {
-    margin-top: 48px;
-    border-top: 1px solid var(--muted);
-    padding-top: 24px;
-    color: var(--muted);
-    font-size: 15px;
-}
-
-.changelog .changelog-footer a {
-    color: var(--coral-dark);
-    text-decoration: underline;
-}
-
-.changelog .changelog-footer p {
-    margin: 0;
-}
+.changelog h1 { font-size: clamp(28px, 5vw, 40px); color: var(--coral-dark); }
+.changelog h2 { font-size: clamp(24px, 4vw, 28px); margin: 0 0 12px; color: var(--coral-dark); }
+.changelog-intro, .changelog-index, .changelog-entry { max-width: 90ch; margin-inline: auto; }
+.changelog-intro { color: var(--ink); line-height: 1.7; }
+.changelog-index { margin-block: 28px 40px; }
+.changelog-index p { font-weight: 600; }
+.changelog-index ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.changelog-index a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; }
+.changelog-index a:hover { background: var(--paper-bright); color: var(--coral-dark); }
+.changelog-entry { border-top: 1px solid var(--line); padding-block: 32px; scroll-margin-top: 128px; }
+.changelog-meta { color: var(--muted); font-size: 14px; }
+.changelog-notice { border-left: 3px solid var(--coral-dark); padding-left: 16px; }
+.changelog-notes { padding-left: 24px; line-height: 1.7; }
+.changelog-notes li { padding-left: 4px; margin-block: 14px; }
+.changelog-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 16px; }
+.changelog-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.changelog-entry a { color: var(--coral-dark); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.changelog-sources { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; }
+.changelog-sources summary { padding-block: 12px; font-weight: 500; }
+.changelog-sources ol { padding-left: 24px; }
+.changelog-sources li { padding-block: 4px; }
+.changelog-sources li a { font-family: 'DM Mono', monospace; font-size: 13px; }

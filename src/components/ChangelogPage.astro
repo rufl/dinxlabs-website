@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from './Icon.astro';
-import { changelogTitle, changelogDescription, releases } from '../data/changelog';
+import { changelogTitle, changelogDescription, changelogUi, releases } from '../data/changelog';
 import { copy, languages, locales } from '../data/site';
 
 const { locale } = Astro.props;
@@ -9,11 +9,13 @@ const { locale } = Astro.props;
 const changelogSlug = locales.find((l) => l.code === locale)?.slug ?? 'pt-br';
 const changelogHref = locale === 'pt-BR' ? '/changelog' : `/${changelogSlug}/changelog`;
 const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso';
-const checksumUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso.sha512';
 const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.20';
 const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
 const githubUrl = 'https://github.com/rufl/DINX';
 const localeCopy = copy[locale];
+const ui = Object.fromEntries(Object.entries(changelogUi).map(([key, value]) => [key, value[locale]]));
+const dateFormat = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : locale, { dateStyle: 'medium', timeZone: 'UTC' });
+const numberFormat = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale);
 
 ---
 
@@ -71,24 +73,58 @@ const localeCopy = copy[locale];
           <div><p class="eyebrow">{localeCopy.releaseLabel}</p><h1>{changelogTitle[locale]}</h1></div>
           <div class="section-heading-side"><p>{changelogDescription[locale]}</p></div>
         </div>
-        {releases.map((release) => (
-          <article class="changelog-entry">
-            <h2>v{release.version}</h2>
-            <time datetime={release.date.en}>{release.date[locale]}</time>
-            <p><strong>{release.tag}</strong></p>
-            {release.sections.map((section) => (
-              <div>
-                <h3>{section.title[locale]}</h3>
-                <ul>
-                  {section.items.map((item) => (
-                    <li>{item[locale]}</li>
-                  ))}
-                </ul>
-              </div>
+        <div class="changelog-intro">
+          <p>{ui.method}</p>
+          <p>{ui.boundaries}</p>
+          <p>{ui.verification}</p>
+        </div>
+        <nav class="changelog-index" aria-label={ui.jump}>
+          <p>{ui.jump}</p>
+          <ul>
+            {releases.map((release) => (
+              <li><a href={`#${release.tag}`}>Alpha {release.tag.split('.').at(-1)}</a></li>
             ))}
-            {release.isoBytes && (
-              <p><strong>{release.isoBytes[locale]}</strong></p>
+          </ul>
+        </nav>
+        {releases.map((release) => (
+          <article class="changelog-entry" id={release.tag} aria-labelledby={`${release.tag}-title`}>
+            <h2 id={`${release.tag}-title`}>{release.tag}</h2>
+            <p class="changelog-meta">
+              <time datetime={release.date}>{dateFormat.format(new Date(release.date))}</time>
+              {release.isoBytes !== null && <> · ISO: {numberFormat.format(release.isoBytes)} bytes</>}
+              {' · '}{release.isoUrl ? ui.direct : release.partsUrl ? ui.split : ui.noAssets}
+            </p>
+            {release.assetCommit !== null && release.assetCommit !== release.sourceCommit && (
+              <p class="changelog-notice">
+                {ui.rebuilt}{' '}
+                <a href={`https://github.com/rufl/DINX/commit/${release.assetCommit}`}>{release.assetCommit.slice(0, 7)}</a>.
+              </p>
             )}
+            <ol class="changelog-notes">
+              {release.items.map((item) => <li>{item.text[locale]}</li>)}
+            </ol>
+            <div class="changelog-links">
+              <a href={`https://github.com/rufl/DINX/releases/tag/${release.tag}`}>{ui.release}</a>
+              {release.isoUrl && <a href={release.isoUrl}>{ui.download}</a>}
+              {release.partsUrl && <a href={release.partsUrl}>{ui.parts}</a>}
+              {release.checksumUrl && <a href={release.checksumUrl}>SHA-512</a>}
+            </div>
+            <details class="changelog-sources">
+              <summary>{ui.sources}</summary>
+              <p>
+                <a href={release.previousTag
+                  ? `https://github.com/rufl/DINX/compare/${release.previousTag}...${release.tag}`
+                  : `https://github.com/rufl/DINX/commits/${release.sourceCommit}`}>{ui.history}</a>
+                {release.metadataUrl && <> · <a href={release.metadataUrl}>{ui.metadata}</a></>}
+              </p>
+              <ol>
+                {release.items.map((item) => (
+                  <li>{item.commits.map((sha, index) => (
+                    <>{index > 0 && ' · '}<a href={`https://github.com/rufl/DINX/commit/${sha}`} aria-label={`${ui.commit} ${sha}`}>{sha.slice(0, 7)}</a></>
+                  ))}</li>
+                ))}
+              </ol>
+            </details>
           </article>
         ))}
       </section>
