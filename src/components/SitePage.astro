@@ -14,11 +14,10 @@ const changelogSlug = locales.find((l) => l.code === locale)?.slug ?? 'pt-br';
 const changelogHref = locale === 'pt-BR' ? '/changelog' : `/${changelogSlug}/changelog`;
 const architectureHref = locale === 'pt-BR' ? '/architecture' : `/${changelogSlug}/architecture`;
 const gallery = [
-  { label: copy.galleryLabels[0], title: copy.galleryTitles[0], src: '/rediwm-files.png', alt: copy.galleryAlts[0] },
-  { label: copy.galleryLabels[1], title: copy.galleryTitles[1], src: '/rediwm-terminal.png', alt: copy.galleryAlts[1] },
-  { label: copy.galleryLabels[2], title: copy.galleryTitles[2], src: '/rediwm-settings.png',
- alt: copy.galleryAlts[2] }
-
+  { label: copy.galleryLabels[0], title: copy.galleryTitles[0], src: '/dinx-screenshots/dinx020-2026-12-28-18-31-39.webp', alt: copy.galleryAlts[0] },
+  { label: copy.galleryLabels[1], title: copy.galleryTitles[1], src: '/dinx-screenshots/dinx020-2026-12-28-19-08-47.webp', alt: copy.galleryAlts[1] },
+  { label: copy.galleryLabels[2], title: copy.galleryTitles[2], src: '/dinx-screenshots/dinx020-2026-12-28-18-32-54.webp', alt: copy.galleryAlts[2] },
+  { label: copy.galleryLabels[3], title: copy.galleryTitles[3], src: '/dinx-screenshots/dinx020-2026-12-28-18-29-26.webp', alt: copy.galleryAlts[3] }
 ];
 const heroSlideTimes = [
   '18-28-49', '18-29-26', '18-31-23', '18-31-39', '18-32-54', '18-33-44',
@@ -35,6 +34,13 @@ const carouselText = locale === 'pt-BR'
     : locale === 'es'
       ? { label: 'Capturas del escritorio DINX', previous: 'Captura anterior', next: 'Siguiente captura', pause: 'Pausar avance automático', resume: 'Reanudar avance automático', imageAlt: 'Captura del escritorio DINX y de las aplicaciones incluidas.', slide: 'Captura' }
       : { label: 'DINX desktop screenshots', previous: 'Previous screenshot', next: 'Next screenshot', pause: 'Pause slideshow', resume: 'Resume slideshow', imageAlt: 'Screenshot of the DINX desktop and included applications.', slide: 'Screenshot' };
+const galleryCarouselText = locale === 'pt-BR'
+  ? { label: 'Destaques da área de trabalho DINX', slide: 'Destaque' }
+  : locale === 'pt-PT'
+    ? { label: 'Destaques do ambiente de trabalho DINX', slide: 'Destaque' }
+    : locale === 'es'
+      ? { label: 'Destaques del escritorio DINX', slide: 'Destaque' }
+      : { label: 'DINX desktop highlights', slide: 'Highlight' };
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={copy.lang}>
   <div class="site-shell">
@@ -211,13 +217,26 @@ const carouselText = locale === 'pt-BR'
           <div><p class="eyebrow">{copy.galleryEyebrow}</p><h2>{copy.galleryTitle}</h2></div>
           <p>{copy.galleryText}</p>
         </div>
-        <div class="gallery-grid">
-          {gallery.map((item, index) => (
-            <figure class:list={['gallery-card', `gallery-card-${index + 1}`]}>
-              <div class="gallery-image"><img src={item.src} alt={item.alt} loading="lazy" /></div>
-              <figcaption><span>{item.label}</span><strong>{item.title}</strong><span class="gallery-number">0{index + 1}</span></figcaption>
-            </figure>
-          ))}
+        <div class="gallery-carousel" data-gallery-carousel data-gallery-label={galleryCarouselText.slide} role="group" aria-roledescription="carousel" aria-label={galleryCarouselText.label} tabindex="0">
+          <div class="gallery-stage">
+            <div class="gallery-ring" data-gallery-ring>
+              {gallery.map((item, index) => (
+                <figure class="gallery-card" data-gallery-card>
+                  <div class="gallery-image"><img src={item.src} alt={item.alt} loading="lazy" width="1280" height="800" /></div>
+                  <figcaption><span>{item.label}</span><strong>{item.title}</strong><span class="gallery-number">0{index + 1}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+          <div class="hero-carousel-controls gallery-carousel-controls">
+            <button class="hero-carousel-button" type="button" data-gallery-prev aria-label={carouselText.previous}><Icon name="arrow" size={18} /></button>
+            <button class="hero-carousel-button hero-autoplay-toggle" type="button" data-gallery-toggle data-pause-label={carouselText.pause} data-resume-label={carouselText.resume} aria-label={carouselText.pause} aria-pressed="false">
+              <span data-gallery-autoplay-pause><Icon name="pause" size={15} /></span>
+              <span data-gallery-autoplay-play hidden><Icon name="play" size={15} /></span>
+            </button>
+            <span class="hero-carousel-count" data-gallery-count aria-live="polite" aria-atomic="true">{galleryCarouselText.slide} 1 / {gallery.length}</span>
+            <button class="hero-carousel-button hero-carousel-next" type="button" data-gallery-next aria-label={carouselText.next}><Icon name="arrow" size={18} /></button>
+          </div>
         </div>
       </section>
 
@@ -428,4 +447,131 @@ const carouselText = locale === 'pt-BR'
   }
   updateAutoplayControl();
   syncAutoplay();
+
+  const galleryCarousel = document.querySelector('[data-gallery-carousel]');
+  const galleryRing = galleryCarousel?.querySelector('[data-gallery-ring]');
+  const galleryCards = [...(galleryCarousel?.querySelectorAll('[data-gallery-card]') ?? [])];
+  const galleryCount = galleryCarousel?.querySelector('[data-gallery-count]');
+  const galleryToggle = galleryCarousel?.querySelector('[data-gallery-toggle]');
+  const galleryStep = 360 / galleryCards.length;
+  let galleryIndex = 0;
+  let galleryManuallyPaused = prefersReducedMotion.matches;
+  let galleryPointerInside = false;
+  let galleryFocusWithin = false;
+  let galleryVisible = false;
+  let galleryTimer;
+  let dragStart = null;
+
+  const updateGalleryAutoplayControl = () => {
+    if (!galleryToggle) return;
+    const isPaused = galleryManuallyPaused || prefersReducedMotion.matches;
+    galleryToggle.setAttribute('aria-label', isPaused ? galleryToggle.getAttribute('data-resume-label') : galleryToggle.getAttribute('data-pause-label'));
+    galleryToggle.setAttribute('aria-pressed', String(isPaused));
+    galleryToggle.querySelector('[data-gallery-autoplay-pause]')?.toggleAttribute('hidden', isPaused);
+    galleryToggle.querySelector('[data-gallery-autoplay-play]')?.toggleAttribute('hidden', !isPaused);
+  };
+
+  const syncGalleryAutoplay = () => {
+    window.clearInterval(galleryTimer);
+    if (galleryManuallyPaused || prefersReducedMotion.matches || galleryPointerInside || galleryFocusWithin || document.hidden || !galleryVisible || galleryCards.length < 2) return;
+    galleryTimer = window.setInterval(() => moveGallery(1), 5600);
+  };
+
+  const updateGalleryRadius = () => {
+    if (!galleryRing || galleryCards.length === 0) return;
+    const cardWidth = galleryCards[0].offsetWidth;
+    galleryRing.style.setProperty('--gallery-radius', `${cardWidth / (2 * Math.tan(Math.PI / galleryCards.length))}px`);
+  };
+
+  const renderGallery = () => {
+    if (!galleryRing || galleryCards.length === 0) return;
+    galleryRing.style.setProperty('--gallery-rotation', `${-galleryIndex * galleryStep}deg`);
+    const half = galleryCards.length / 2;
+    galleryCards.forEach((card, index) => {
+      const difference = ((index - galleryIndex + half) % galleryCards.length + galleryCards.length) % galleryCards.length - half;
+      card.style.setProperty('--gallery-angle', `${index * galleryStep}deg`);
+      card.classList.toggle('is-active', difference === 0);
+      card.setAttribute('aria-hidden', difference === 0 ? 'false' : 'true');
+    });
+    if (galleryCount) galleryCount.textContent = `${galleryCarousel?.dataset.galleryLabel ?? ''} ${((galleryIndex % galleryCards.length) + galleryCards.length) % galleryCards.length + 1} / ${galleryCards.length}`;
+  };
+
+  const moveGallery = (direction) => {
+    galleryIndex += direction;
+    renderGallery();
+    syncGalleryAutoplay();
+  };
+
+  galleryCarousel?.querySelector('[data-gallery-prev]')?.addEventListener('click', () => moveGallery(-1));
+  galleryCarousel?.querySelector('[data-gallery-next]')?.addEventListener('click', () => moveGallery(1));
+  galleryToggle?.addEventListener('click', () => {
+    galleryManuallyPaused = !galleryManuallyPaused;
+    if (!galleryManuallyPaused) {
+      galleryPointerInside = false;
+      galleryFocusWithin = false;
+    }
+    updateGalleryAutoplayControl();
+    syncGalleryAutoplay();
+  });
+  galleryCarousel?.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') {
+      galleryPointerInside = true;
+      syncGalleryAutoplay();
+    }
+  });
+  galleryCarousel?.addEventListener('pointerleave', () => {
+    galleryPointerInside = false;
+    syncGalleryAutoplay();
+  });
+  galleryCarousel?.addEventListener('focusin', () => {
+    galleryFocusWithin = true;
+    syncGalleryAutoplay();
+  });
+  galleryCarousel?.addEventListener('focusout', (event) => {
+    if (!galleryCarousel.contains(event.relatedTarget)) {
+      galleryFocusWithin = false;
+      syncGalleryAutoplay();
+    }
+  });
+  galleryCarousel?.addEventListener('keydown', (event) => {
+    if (event.target !== galleryCarousel) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      moveGallery(-1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      moveGallery(1);
+    }
+  });
+  const galleryStage = galleryCarousel?.querySelector('.gallery-stage');
+  galleryStage?.addEventListener('pointerdown', (event) => {
+    dragStart = { x: event.clientX, id: event.pointerId };
+    galleryStage.setPointerCapture?.(event.pointerId);
+  });
+  galleryStage?.addEventListener('pointerup', (event) => {
+    if (!dragStart || dragStart.id !== event.pointerId) return;
+    const distance = event.clientX - dragStart.x;
+    dragStart = null;
+    if (Math.abs(distance) > 40) moveGallery(distance < 0 ? 1 : -1);
+  });
+  galleryStage?.addEventListener('pointercancel', () => { dragStart = null; });
+  document.addEventListener('visibilitychange', syncGalleryAutoplay);
+  prefersReducedMotion.addEventListener('change', () => {
+    updateGalleryAutoplayControl();
+    syncGalleryAutoplay();
+  });
+  if ('IntersectionObserver' in window && galleryCarousel) {
+    new IntersectionObserver(([entry]) => {
+      galleryVisible = entry.isIntersecting;
+      syncGalleryAutoplay();
+    }, { threshold: 0.15 }).observe(galleryCarousel);
+  } else {
+    galleryVisible = true;
+  }
+  updateGalleryRadius();
+  renderGallery();
+  updateGalleryAutoplayControl();
+  syncGalleryAutoplay();
+  window.addEventListener('resize', updateGalleryRadius);
 </script>
