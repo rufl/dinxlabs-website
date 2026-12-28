@@ -5,9 +5,9 @@ import Icon from './Icon.astro';
 import { languages, locales, toolCategories, toolCategoryLabels, toolFormats, toolOrigins, toolRepositories, toolTagLabels, tools } from '../data/site';
 
 const { locale, copy } = Astro.props;
-const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso';
-const checksumUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso.sha512';
-const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.20';
+const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.21/dinx-0.1.0-alpha.21-x86_64.iso';
+const checksumUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.21/dinx-0.1.0-alpha.21-x86_64.iso.sha512';
+const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.21';
 const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
 const githubUrl = 'https://github.com/rufl/DINX';
 const changelogSlug = locales.find((l) => l.code === locale)?.slug ?? 'pt-br';
@@ -50,7 +50,10 @@ const gallery = [
           <span data-theme-icon="dark"><Icon name="moon" size={17} /></span>
           <span class="sr-only">{copy.themeToggleLabel}</span>
         </button>
-        <a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{copy.nav.download}</a>
+        <div class="download-pair header-download-pair">
+          <a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{copy.nav.download}</a>
+          <a class="download-checksum" href={checksumUrl}>{copy.checksumCta}</a>
+        </div>
       </div>
       <details class="mobile-menu">
         <summary aria-label={copy.menuOpenLabel}><Icon name="menu" size={22} /></summary>
@@ -60,6 +63,7 @@ const gallery = [
           <a href="#why">{copy.nav.about}</a>
           <a href={changelogHref}>{copy.nav.changelog}</a>
           <a href={downloadUrl}>{copy.nav.download}</a>
+          <a class="mobile-checksum-link" href={checksumUrl}>{copy.checksumCta}</a>
         </nav>
       </details>
     </header>
@@ -72,7 +76,10 @@ const gallery = [
             <h1>{copy.heroTitle.split('\n').map((line) => <span>{line}</span>)}</h1>
             <p class="hero-text">{copy.heroText}</p>
             <div class="hero-actions">
-              <a class="button button-primary" href={downloadUrl}><Icon name="download" />{copy.primaryCta}</a>
+              <div class="download-pair">
+                <a class="button button-primary" href={downloadUrl}><Icon name="download" />{copy.primaryCta}</a>
+                <a class="download-checksum" href={checksumUrl}>{copy.checksumCta}</a>
+              </div>
               <a class="text-link" href="#tools">{copy.secondaryCta}<Icon name="arrow" size={18} /></a>
             </div>
             <div class="trust-row">
@@ -94,6 +101,7 @@ const gallery = [
               <p>{copy.releaseNote}</p>
               <a class="release-download" href={downloadUrl}>{copy.releaseCta}<Icon name="arrow" size={17} /></a>
               <a class="release-download" href={checksumUrl}>{copy.checksumCta}<Icon name="arrow" size={17} /></a>
+              <a class="release-download" href={changelogHref}>{copy.nav.changelog}<Icon name="arrow" size={17} /></a>
             </div>
             <div class="hero-label hero-label-top">{copy.heroLabelTop}</div>
             <div class="hero-label hero-label-bottom">{copy.heroLabelBottom}</div>
@@ -196,7 +204,13 @@ const gallery = [
       <section class="final-cta section-pad">
         <div class="final-cta-inner">
           <div><p class="eyebrow eyebrow-dark">{copy.finalEyebrow}</p><h2>{copy.finalTitle.split('\n').map((line) => <span>{line}</span>)}</h2><p>{copy.finalText}</p></div>
-          <div class="final-actions"><a class="button button-light" href={downloadUrl}><Icon name="download" />{copy.finalCta}</a><a class="final-text-link" href={installUrl}>{copy.finalLink}<Icon name="external" size={17} /></a></div>
+          <div class="final-actions">
+            <div class="download-pair final-download-pair">
+              <a class="button button-light" href={downloadUrl}><Icon name="download" />{copy.finalCta}</a>
+              <a class="download-checksum" href={checksumUrl}>{copy.checksumCta}</a>
+            </div>
+            <a class="final-text-link" href={installUrl}>{copy.finalLink}<Icon name="external" size={17} /></a>
+          </div>
         </div>
       </section>
     </main>

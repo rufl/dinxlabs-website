@@ -8,8 +8,9 @@ const { locale } = Astro.props;
 
 const changelogSlug = locales.find((l) => l.code === locale)?.slug ?? 'pt-br';
 const changelogHref = locale === 'pt-BR' ? '/changelog' : `/${changelogSlug}/changelog`;
-const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso';
-const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.20';
+const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.21/dinx-0.1.0-alpha.21-x86_64.iso';
+const checksumUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.21/dinx-0.1.0-alpha.21-x86_64.iso.sha512';
+const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.21';
 const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
 const githubUrl = 'https://github.com/rufl/DINX';
 const localeCopy = copy[locale];
@@ -53,7 +54,10 @@ const numberFormat = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale);
           <span data-theme-icon="dark"><Icon name="moon" size={17} /></span>
           <span class="sr-only">{localeCopy.themeToggleLabel}</span>
         </button>
-        <a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{localeCopy.nav.download}</a>
+        <div class="download-pair header-download-pair">
+          <a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{localeCopy.nav.download}</a>
+          <a class="download-checksum" href={checksumUrl}>{localeCopy.checksumCta}</a>
+        </div>
       </div>
       <details class="mobile-menu">
         <summary aria-label={localeCopy.menuOpenLabel}><Icon name="menu" size={22} /></summary>
@@ -63,6 +67,7 @@ const numberFormat = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale);
           <a href="#why">{localeCopy.nav.about}</a>
           <a href={changelogHref}>{localeCopy.nav.changelog}</a>
           <a href={downloadUrl}>{localeCopy.nav.download}</a>
+          <a class="mobile-checksum-link" href={checksumUrl}>{localeCopy.checksumCta}</a>
         </nav>
       </details>
     </header>
