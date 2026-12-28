@@ -328,6 +328,7 @@ html[data-theme='dark'] .orb-two { border-color: rgba(255,255,255,.25); }
 .changelog-notes { padding-left: 24px; line-height: 1.7; }
 .changelog-notes li { padding-left: 4px; margin-block: 14px; }
 .changelog-context { border-left: 2px solid var(--coral); color: var(--muted); line-height: 1.7; margin: 20px 0 24px; padding-left: 14px; }
+.changelog-stack { border-left: 2px solid var(--line); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; line-height: 1.8; margin: -12px 0 24px; overflow-wrap: anywhere; padding-left: 14px; }
 .changelog-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 16px; }
 .changelog-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .changelog-entry a { color: var(--coral-dark); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

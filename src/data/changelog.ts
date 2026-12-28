@@ -12,10 +12,25 @@ type Release = {
   metadataUrl: string | null;
   previousTag: string | null;
   context: Localized;
+  stack: string;
   items: Note[];
 };
 
 const L = (ptBR: string, ptPT: string, es: string, en: string): Localized => ({ 'pt-BR': ptBR, 'pt-PT': ptPT, es, en });
+const commonStack = 'Artix Linux x86_64 · custom Wayland session (not a full GNOME/KDE desktop) · dinit · Wayland + XWayland · seatd + elogind · D-Bus · PipeWire + WirePlumber · Linux kernel inherited from the Artix image; exact package version not pinned in the profile';
+const stackNotes = {
+  mangoInitial: `${commonStack} · MangoWM compositor + Noctalia shell · greetd/ReGreet · firmware supplied by the base image`,
+  mangoQt: `${commonStack} · MangoWM compositor + Noctalia shell · greetd/ReGreet · Qt 6 Wayland · firmware supplied by the base image`,
+  mangoTerminal: `${commonStack} · MangoWM compositor + Noctalia shell · greetd/ReGreet · Qt 6 Wayland · Foot + Noctty terminal stack · linux-firmware-amdgpu`,
+  labwc: `${commonStack} · Labwc compositor + Noctalia shell · greetd/ReGreet · Qt 6 Wayland · Foot + Noctty · linux-firmware-amdgpu`,
+  domeEarly: `${commonStack} · Aqueous compositor + Pearl GTK shell/greeter · Dome system monitor · greetd · Qt 6 Wayland · Foot + Noctty · linux-firmware-amdgpu`,
+  domeDeetty: `${commonStack} · Aqueous compositor + Pearl GTK shell/greeter · Dome system monitor · greetd · Qt 6 Wayland · Deetty + Ghostty VT runtime · linux-firmware-amdgpu`,
+  domeIntel: `${commonStack} · Aqueous compositor + Pearl GTK shell/greeter · Dome system monitor · greetd · Qt 6 Wayland · Deetty + Ghostty VT runtime · linux-firmware-amdgpu + linux-firmware-intel`,
+  domeRadeon: `${commonStack} · Aqueous compositor + Pearl GTK shell/greeter · Dome system monitor · greetd · Qt 6 Wayland · Deetty + Ghostty VT runtime · linux-firmware-amdgpu + linux-firmware-intel + linux-firmware-radeon`,
+  river: `${commonStack} · River compositor + KWM/Morghulis session (RediWM also shipped during transition) · greetd + agreety/DINX Greeter · Qt 6 Wayland · QTerminal/QHostty · AMDGPU + Intel + Radeon firmware`,
+  rediwmTransition: `${commonStack} · RediWM primary compositor/shell; River + KWM retained during transition · greetd + DINX Greeter/agreety · Qt 6 Wayland · AMDGPU + Intel + Radeon firmware`,
+  rediwm: `${commonStack} · RediWM compositor/shell + rediwm-dm · Qt 6 Wayland · AMDGPU + Broadcom + Intel + Radeon + Realtek firmware`
+};
 
 export const changelogTitle: Localized = L('Registro de alterações — DINX Alpha', 'Registo de alterações — DINX Alpha', 'Registro de cambios — DINX Alpha', 'DINX Alpha release history');
 export const changelogDescription: Localized = L('Uma visão cronológica das mudanças de produto, instalação e confiabilidade nas versões alpha.', 'Uma visão cronológica das alterações de produto, instalação e fiabilidade nas versões alpha.', 'Un recorrido cronológico por los cambios de producto, instalación y fiabilidad en las versiones alpha.', 'A chronological, commit-linked record of product, installer, and reliability changes across the alpha releases.');
@@ -34,12 +49,14 @@ export const changelogUi: Record<string, Localized> = {
   sources: L('Fontes e commits', 'Fontes e commits', 'Fuentes y commits', 'Sources and commits'),
   history: L('Comparar alterações', 'Comparar alterações', 'Comparar cambios', 'Compare changes'),
   metadata: L('Metadata do build', 'Metadados do build', 'Metadatos de compilación', 'Build metadata'),
+  stack: L('Pilha técnica', 'Pilha técnica', 'Pila técnica', 'Technical stack'),
   commit: L('Commit', 'Commit', 'Commit', 'Commit'),
   rebuilt: L('O artefato publicado foi compilado a partir do commit', 'O artefacto publicado foi compilado a partir do commit', 'El artefacto publicado se compiló desde el commit', 'Published artifact was built from commit'),
 };
 
 const releases: Release[] = [
   {
+    stack: stackNotes.rediwm,
     tag: 'v0.1.0-alpha.21', date: '2026-12-28', isoBytes: 2045747200,
     sourceCommit: 'e39b0cfd0544d4b68ab41edeb527be4529628b14', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.21/dinx-0.1.0-alpha.21-x86_64.iso', partsUrl: null,
@@ -53,6 +70,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.rediwm,
     tag: 'v0.1.0-alpha.20', date: '2026-12-23', isoBytes: 1960005632,
     sourceCommit: '02442e59c85ca4011432017603dba9f0b3f7283f', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.20/dinx-0.1.0-alpha.20-x86_64.iso', partsUrl: null,
@@ -64,6 +82,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.rediwm,
     tag: 'v0.1.0-alpha.19', date: '2026-12-22', isoBytes: 2106384384,
     sourceCommit: '1e4177933b49849ca1da2f4fc578420811bd050f', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.19/dinx-0.1.0-alpha.19-x86_64.iso', partsUrl: null,
@@ -75,6 +94,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.rediwmTransition,
     tag: 'v0.1.0-alpha.18', date: '2026-12-05', isoBytes: 2072649728,
     sourceCommit: '45ab40c696ee6929c4af5a2aab260593781ddad7', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.18/dinx-0.1.0-alpha.18-x86_64.iso', partsUrl: null,
@@ -86,6 +106,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.river,
     tag: 'v0.1.0-alpha.17', date: '2026-12-03', isoBytes: 2114990080,
     sourceCommit: '8840af3ef7d8cc22896fc556e096e5c90085118c', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.17/dinx-0.1.0-alpha.17-x86_64.iso', partsUrl: null,
@@ -97,6 +118,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeRadeon,
     tag: 'v0.1.0-alpha.16', date: '2026-11-17', isoBytes: 2137700352,
     sourceCommit: '431735411861b9cd337904b6d4f6cf160b260874', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.16/dinx-0.1.0-alpha.16-x86_64.iso', partsUrl: null,
@@ -108,6 +130,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeIntel,
     tag: 'v0.1.0-alpha.15', date: '2026-11-12', isoBytes: 2450771968,
     sourceCommit: 'af04fc4079c6091a9759816d07138f798860b159', assetCommit: null,
     isoUrl: null, partsUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.15/dinx-0.1.0-alpha.15-x86_64.iso.parts.json',
@@ -119,6 +142,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeIntel,
     tag: 'v0.1.0-alpha.14', date: '2026-11-12', isoBytes: null,
     sourceCommit: 'a2bb5723382aad979cb9140a662431f42a5fc3da', assetCommit: null,
     isoUrl: null, partsUrl: null, checksumUrl: null, metadataUrl: null, previousTag: 'v0.1.0-alpha.13',
@@ -129,6 +153,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeIntel,
     tag: 'v0.1.0-alpha.13', date: '2026-11-11', isoBytes: 2463039488,
     sourceCommit: '157617c950e4865a39e403aa89e3d1a63d95548e', assetCommit: null,
     isoUrl: null, partsUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.13/dinx-0.1.0-alpha.13-x86_64.iso.parts.json',
@@ -140,6 +165,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeDeetty,
     tag: 'v0.1.0-alpha.12', date: '2026-10-31', isoBytes: 1836830720,
     sourceCommit: '56a814575e33bfae6215993972784f11b7dae215', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.12/dinx-0.1.0-alpha.12-x86_64.iso', partsUrl: null,
@@ -151,6 +177,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeDeetty,
     tag: 'v0.1.0-alpha.11', date: '2026-10-31', isoBytes: 1836740608,
     sourceCommit: '370135fca522a649f0dc8ab2ed4a4b4a96c5e1cc', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.11/dinx-0.1.0-alpha.11-x86_64.iso', partsUrl: null,
@@ -162,6 +189,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.domeEarly,
     tag: 'v0.1.0-alpha.10', date: '2026-10-29', isoBytes: 1862772736,
     sourceCommit: '3fd3cd036cab7e8fb553e6e5c244b02429f1a18e', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.10/dinx-0.1.0-alpha.10-x86_64.iso', partsUrl: null,
@@ -173,6 +201,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.labwc,
     tag: 'v0.1.0-alpha.9', date: '2026-10-23', isoBytes: 2008801280,
     sourceCommit: '0d1698a462d5d5486871a7aa17e9b97352ee9404', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.9/dinx-0.1.0-alpha.9-x86_64.iso', partsUrl: null,
@@ -184,6 +213,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoTerminal,
     tag: 'v0.1.0-alpha.8', date: '2026-10-21', isoBytes: 2056595456,
     sourceCommit: 'eea66acc83ca26c971ad5407d26dbd32f67d567f', assetCommit: 'c072866777f1d591a25af6cf16ffffd2976ac204',
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.8/dinx-0.1.0-alpha.8-x86_64.iso', partsUrl: null,
@@ -195,6 +225,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoTerminal,
     tag: 'v0.1.0-alpha.7', date: '2026-10-19', isoBytes: 2770315264,
     sourceCommit: '2d75c880dc05fd25411cbdf39104da0c645050b5', assetCommit: null,
     isoUrl: null, partsUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.7/dinx-0.1.0-alpha.7-x86_64.iso.parts.json',
@@ -206,6 +237,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoTerminal,
     tag: 'v0.1.0-alpha.6', date: '2026-10-18', isoBytes: 2722734080,
     sourceCommit: 'f7bf0448f52dc333f8792cb98ff019d7d57e532b', assetCommit: null,
     isoUrl: null, partsUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.6/dinx-0.1.0-alpha.6-x86_64.iso.parts.json',
@@ -217,6 +249,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoTerminal,
     tag: 'v0.1.0-alpha.5', date: '2026-10-15', isoBytes: 2332299264,
     sourceCommit: '19534575a23be246c6a6cec3a7beccd969d6b5b4', assetCommit: null,
     isoUrl: null, partsUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.5/dinx-0.1.0-alpha.5-x86_64.iso.parts.json',
@@ -228,6 +261,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoQt,
     tag: 'v0.1.0-alpha.4', date: '2026-10-14', isoBytes: 1975195648,
     sourceCommit: '17c5e76cb375fa60ae9d96cc9b3696a89f45cf70', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.4/dinx-0.1.0-alpha.4-x86_64.iso', partsUrl: null,
@@ -239,6 +273,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoQt,
     tag: 'v0.1.0-alpha.3', date: '2026-10-14', isoBytes: 1975195648,
     sourceCommit: 'fef2de8eb88739c397ee83ce8e9a82582e911a17', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.3/dinx-0.1.0-alpha.3-x86_64.iso', partsUrl: null,
@@ -249,6 +284,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoInitial,
     tag: 'v0.1.0-alpha.2', date: '2026-10-14', isoBytes: 1497237504,
     sourceCommit: '866cb664d6f1d525c2156ee01d64157fc37cb5ed', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.2/dinx-0.1.0-alpha.2-x86_64.iso', partsUrl: null,
@@ -259,6 +295,7 @@ const releases: Release[] = [
     ],
   },
   {
+    stack: stackNotes.mangoInitial,
     tag: 'v0.1.0-alpha.1', date: '2026-10-14', isoBytes: 1497237504,
     sourceCommit: '42d2b546c85e0baecb01f065cc79f3c80cc16024', assetCommit: null,
     isoUrl: 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.1/dinx-0.1.0-alpha.1-x86_64.iso', partsUrl: null,

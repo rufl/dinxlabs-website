@@ -109,6 +109,7 @@ const numberFormat = new Intl.NumberFormat(locale === 'en' ? 'en-US' : locale);
               {release.items.map((item) => <li>{item.text[locale]}</li>)}
             </ol>
             <p class="changelog-context">{release.context[locale]}</p>
+            <p class="changelog-stack"><strong>{ui.stack}:</strong> {release.stack}</p>
             <div class="changelog-links">
               <a href={`https://github.com/rufl/DINX/releases/tag/${release.tag}`}>{ui.release}</a>
               {release.isoUrl && <a href={release.isoUrl}>{ui.download}</a>}
