@@ -1,0 +1,68 @@
+.architecture-page { overflow: clip; }
+.architecture-hero { display: grid; align-items: center; gap: clamp(32px, 5vw, 72px); grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); padding-bottom: 78px; padding-top: 82px; }
+.architecture-hero h1 { font-size: clamp(50px, 6vw, 82px); }
+.architecture-hero-copy { position: relative; z-index: 1; }
+.architecture-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.architecture-meta span, .architecture-tags li, .flow-tags span { border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 10px; padding: 7px 10px; }
+.architecture-diagram { background: var(--paper-bright); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 28px 80px rgba(23,23,23,.09); margin: 0; overflow: hidden; padding: 18px; position: relative; }
+.architecture-diagram::before { background: radial-gradient(circle, color-mix(in srgb, var(--coral) 18%, transparent), transparent 70%); content: ''; inset: 5% 10%; pointer-events: none; position: absolute; }
+.diagram-topline { color: var(--muted); display: flex; font-family: 'DM Mono', monospace; font-size: 9px; justify-content: space-between; letter-spacing: .12em; position: relative; text-transform: uppercase; }
+.architecture-svg { color: var(--ink); display: block; height: auto; margin: 4px auto 0; max-width: 760px; overflow: visible; position: relative; width: 100%; }
+.diagram-layer rect { fill: var(--paper-bright); stroke: var(--line); stroke-width: 1.5; }
+.diagram-layer circle { fill: var(--coral); }
+.diagram-layer text { fill: var(--ink); font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .055em; }
+.diagram-layer .diagram-detail { fill: var(--muted); font-size: 9px; font-weight: 400; letter-spacing: 0; }
+.diagram-layer-accent rect { fill: color-mix(in srgb, var(--coral) 12%, var(--paper-bright)); stroke: color-mix(in srgb, var(--coral) 55%, var(--line)); stroke-width: 2; }
+.diagram-layer-accent circle { fill: var(--coral-dark); }
+.diagram-layer-bottom circle { fill: var(--lime); }
+.architecture-diagram figcaption { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.5; padding: 12px 4px 2px; position: relative; }
+.architecture-section, .architecture-flow, .architecture-decisions { padding-bottom: 78px; padding-top: 74px; }
+.architecture-section { background: color-mix(in srgb, var(--paper-bright) 62%, var(--paper)); max-width: none; }
+.architecture-section > .section-heading, .architecture-layer-list { margin-left: auto; margin-right: auto; max-width: var(--max-width); }
+.architecture-layer-list { border-top: 1px solid var(--line); }
+.architecture-layer { align-items: start; border-bottom: 1px solid var(--line); display: grid; gap: 20px; grid-template-columns: 58px minmax(0, 1fr) minmax(140px, .42fr); padding: 27px 8px; }
+.architecture-number { color: var(--coral-dark); font-family: 'DM Mono', monospace; font-size: 12px; padding-top: 4px; }
+.architecture-layer-main h3, .architecture-flow-card h3, .architecture-decision h3 { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.06; margin: 0 0 10px; }
+.architecture-subtitle { color: var(--coral-dark) !important; font-family: 'DM Mono', monospace; font-size: 10px !important; letter-spacing: .07em; margin: 0 0 8px !important; text-transform: uppercase; }
+.architecture-layer-main > p:last-child, .architecture-flow-card > p:not(.architecture-subtitle), .architecture-decision > p:not(.architecture-subtitle) { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 0; max-width: 720px; }
+.architecture-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; list-style: none; margin: 0; padding: 0; }
+.architecture-tags li { font-size: 9px; }
+.architecture-flow-grid, .architecture-decision-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.architecture-flow-card { background: var(--paper-bright); border: 1px solid var(--line); border-radius: var(--radius-md); min-height: 270px; padding: 24px; position: relative; }
+.flow-index { align-items: center; background: var(--ink); border-radius: 50%; color: var(--paper); display: inline-flex; font-family: 'DM Mono', monospace; font-size: 11px; height: 34px; justify-content: center; margin-bottom: 26px; width: 34px; }
+.architecture-flow-card:not(:last-child)::after { color: var(--coral-dark); content: '→'; font-size: 24px; position: absolute; right: -20px; top: 31px; z-index: 2; }
+.flow-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 19px; }
+.flow-tags span { font-size: 9px; }
+.architecture-decisions { background: var(--ink-soft); color: #fff; max-width: none; }
+.architecture-decisions .section-heading, .architecture-decision-grid { margin-left: auto; margin-right: auto; max-width: var(--max-width); }
+.architecture-decisions .eyebrow { color: var(--lime); }
+.architecture-decisions .section-heading-side p { color: #d4d4d4; }
+.architecture-decision { border-top: 1px solid rgba(255,255,255,.2); padding: 20px 8px 10px; }
+.architecture-decision > span { color: var(--lime); display: block; font-family: 'DM Mono', monospace; font-size: 11px; margin-bottom: 30px; }
+.architecture-decision .architecture-subtitle { color: #fdba74 !important; }
+.architecture-decision > p:not(.architecture-subtitle) { color: #d4d4d4; }
+.architecture-boundary { margin-bottom: 42px; margin-top: 55px; max-width: 940px; padding-bottom: 40px; padding-top: 35px; }
+.architecture-boundary h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 16px; }
+.architecture-boundary > p:not(.eyebrow) { color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 78ch; }
+.architecture-boundary small { border-left: 2px solid var(--coral); color: var(--muted); display: block; font-size: 12px; line-height: 1.6; margin-top: 22px; max-width: 82ch; padding-left: 14px; }
+@media (max-width: 1000px) {
+  .architecture-hero { grid-template-columns: 1fr; }
+  .architecture-hero-copy { max-width: 760px; }
+  .architecture-diagram { margin-inline: auto; max-width: 760px; width: 100%; }
+  .architecture-flow-grid, .architecture-decision-grid { grid-template-columns: 1fr; }
+  .architecture-flow-card { min-height: 0; }
+  .architecture-flow-card:not(:last-child)::after { content: '↓'; right: 24px; top: auto; bottom: -27px; }
+}
+@media (max-width: 760px) {
+  .architecture-hero { padding-top: 52px; }
+  .architecture-hero h1 { font-size: clamp(43px, 12vw, 66px); }
+  .architecture-diagram { border-radius: 17px; padding: 11px; }
+  .architecture-svg { min-height: 250px; }
+  .diagram-layer text { font-size: 12px; letter-spacing: 0; }
+  .diagram-layer .diagram-detail { font-size: 9px; }
+  .architecture-layer { gap: 8px 14px; grid-template-columns: 38px minmax(0, 1fr); padding: 22px 2px; }
+  .architecture-tags { grid-column: 2; justify-content: flex-start; margin-top: 8px; }
+  .architecture-section, .architecture-flow, .architecture-decisions { padding-bottom: 58px; padding-top: 58px; }
+  .architecture-boundary { margin-top: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { .architecture-page * { scroll-behavior: auto; } }

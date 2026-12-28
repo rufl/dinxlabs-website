@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/architecture.css';
+import Icon from './Icon.astro';
+import { languages, locales } from '../data/site';
+import { architectureCopy } from '../data/architecture';
+
+const { locale, copy } = Astro.props;
+const content = architectureCopy[locale];
+const slug = locales.find((item) => item.code === locale)?.slug ?? 'pt-br';
+const homeHref = locale === 'pt-BR' ? '/' : `/${slug}/`;
+const architectureHref = locale === 'pt-BR' ? '/architecture' : `/${slug}/architecture`;
+const changelogHref = locale === 'pt-BR' ? '/changelog' : `/${slug}/changelog`;
+const downloadUrl = 'https://github.com/rufl/DINX/releases/download/v0.1.0-alpha.21/dinx-0.1.0-alpha.21-x86_64.iso';
+const checksumUrl = `${downloadUrl}.sha512`;
+const releaseUrl = 'https://github.com/rufl/DINX/releases/tag/v0.1.0-alpha.21';
+const installUrl = 'https://github.com/rufl/DINX/blob/main/docs/pt-BR/install.md';
+const githubUrl = 'https://github.com/rufl/DINX';
+const footer = copy;
+---
+<BaseLayout title={content.title} description={content.description} lang={footer.lang}>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href={homeHref} aria-label={footer.brandHomeLabel}><img src="/dinx-linux-logo.svg" alt="DINX Linux" width="110" height="61" /></a>
+      <nav class="desktop-nav" aria-label={footer.primaryNavLabel}>
+        <a href={`${homeHref}#tools`}>{footer.nav.tools}</a>
+        <a href={`${homeHref}#inside`}>{footer.nav.screenshots}</a>
+        <a href={`${homeHref}#why`}>{footer.nav.about}</a>
+        <a href={changelogHref}>{footer.nav.changelog}</a>
+        <a href={architectureHref} aria-current="page">{content.navLabel}</a>
+      </nav>
+      <div class="header-actions">
+        <details class="language-picker">
+          <summary class="control-button" aria-label={footer.languagePickerLabel} title={footer.languagePickerLabel}><Icon name="globe" size={17} /><span class="sr-only">{footer.languagePickerLabel}</span><Icon name="chevron" size={14} /></summary>
+          <div class="language-menu">{languages.map((language) => <a class:list={['language-link', locale === language.code && 'active']} href={language.code === 'pt-BR' ? '/architecture' : `/${locales.find((item) => item.code === language.code)?.slug}/architecture`} aria-current={locale === language.code ? 'page' : undefined}>{language.label}</a>)}</div>
+        </details>
+        <button class="control-button theme-toggle" type="button" data-theme-toggle aria-label={footer.themeToggleLabel} title={footer.themeToggleLabel} data-theme-label-light={footer.themeLightLabel} data-theme-label-dark={footer.themeDarkLabel}>
+          <span data-theme-icon="light"><Icon name="sun" size={17} /></span><span data-theme-icon="dark"><Icon name="moon" size={17} /></span><span class="sr-only">{footer.themeToggleLabel}</span>
+        </button>
+        <div class="download-pair header-download-pair"><a class="button button-small button-dark" href={downloadUrl}><Icon name="download" size={16} />{footer.nav.download}</a><a class="download-checksum" href={checksumUrl}>{footer.checksumCta}</a></div>
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label={footer.menuOpenLabel}><Icon name="menu" size={22} /></summary>
+        <nav aria-label={footer.mobileNavLabel}>
+          <a href={`${homeHref}#tools`}>{footer.nav.tools}</a><a href={`${homeHref}#inside`}>{footer.nav.screenshots}</a><a href={`${homeHref}#why`}>{footer.nav.about}</a><a href={changelogHref}>{footer.nav.changelog}</a><a href={architectureHref} aria-current="page">{content.navLabel}</a><a href={downloadUrl}>{footer.nav.download}</a><a class="mobile-checksum-link" href={checksumUrl}>{footer.checksumCta}</a>
+        </nav>
+      </details>
+    </header>
+
+    <main class="architecture-page">
+      <section class="architecture-hero section-pad">
+        <div class="architecture-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{content.eyebrow}</p>
+          <h1>{content.headline.split('\n').map((line) => <span>{line}</span>)}</h1>
+          <p class="hero-text">{content.intro}</p>
+          <div class="architecture-meta"><span>ARTIX LINUX</span><span>DINIT</span><span>WAYLAND</span><span>x86_64</span></div>
+        </div>
+        <figure class="architecture-diagram" aria-label={content.diagramLabel}>
+          <div class="diagram-topline"><span>{content.diagramTopline}</span><span>{content.diagramVersion}</span></div>
+          <svg class="architecture-svg" viewBox="0 0 760 510" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc">
+            <title id="architecture-svg-title">{content.diagramLabel}</title>
+            <desc id="architecture-svg-desc">{content.diagramCaption}</desc>
+            <defs>
+              <linearGradient id="diagramGlow" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fb923c" stop-opacity=".9"/><stop offset="1" stop-color="#facc15" stop-opacity=".55"/></linearGradient>
+              <pattern id="diagramGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-opacity=".08" stroke-width="1"/></pattern>
+            </defs>
+            <rect x="0" y="0" width="760" height="510" rx="20" fill="url(#diagramGrid)" />
+            <path d="M380 48V454" stroke="currentColor" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 8" />
+            <g class="diagram-layer" transform="translate(132 58)"><rect width="496" height="54" rx="13"/><circle cx="29" cy="27" r="8"/><text x="52" y="24">01 / {content.layers[0].title.toUpperCase()}</text><text class="diagram-detail" x="52" y="42">{content.layers[0].subtitle}</text></g>
+            <g class="diagram-layer" transform="translate(112 128)"><rect width="536" height="54" rx="13"/><circle cx="29" cy="27" r="8"/><text x="52" y="24">02 / {content.layers[1].title.toUpperCase()}</text><text class="diagram-detail" x="52" y="42">{content.layers[1].subtitle}</text></g>
+            <g class="diagram-layer" transform="translate(92 198)"><rect width="576" height="54" rx="13"/><circle cx="29" cy="27" r="8"/><text x="52" y="24">03 / {content.layers[2].title.toUpperCase()}</text><text class="diagram-detail" x="52" y="42">{content.layers[2].subtitle}</text></g>
+            <g class="diagram-layer diagram-layer-accent" transform="translate(72 268)"><rect width="616" height="60" rx="15"/><circle cx="30" cy="30" r="9"/><text x="54" y="26">04 / {content.layers[3].title.toUpperCase()}</text><text class="diagram-detail" x="54" y="46">{content.layers[3].subtitle}</text></g>
+            <g class="diagram-layer" transform="translate(92 344)"><rect width="576" height="54" rx="13"/><circle cx="29" cy="27" r="8"/><text x="52" y="24">05 / {content.layers[4].title.toUpperCase()}</text><text class="diagram-detail" x="52" y="42">{content.layers[4].subtitle}</text></g>
+            <g class="diagram-layer diagram-layer-bottom" transform="translate(112 414)"><rect width="536" height="54" rx="13"/><circle cx="29" cy="27" r="8"/><text x="52" y="24">06 / {content.layers[5].title.toUpperCase()}</text><text class="diagram-detail" x="52" y="42">{content.layers[5].subtitle}</text></g>
+            <circle cx="380" cy="298" r="118" fill="url(#diagramGlow)" opacity=".1" />
+          </svg>
+          <figcaption>{content.diagramCaption}</figcaption>
+        </figure>
+      </section>
+
+      <section class="architecture-section section-pad">
+        <div class="section-heading"><div><p class="eyebrow">{content.layersKicker}</p><h2>{content.layersTitle}</h2></div><div class="section-heading-side"><p>{content.layersIntro}</p></div></div>
+        <div class="architecture-layer-list">
+          {content.layers.map((layer) => <article class="architecture-layer"><span class="architecture-number">{layer.index}</span><div class="architecture-layer-main"><p class="architecture-subtitle">{layer.subtitle}</p><h3>{layer.title}</h3><p>{layer.detail}</p></div><ul class="architecture-tags">{layer.tags.map((tag) => <li>{tag}</li>)}</ul></article>)}
+        </div>
+      </section>
+
+      <section class="architecture-flow section-pad">
+        <div class="section-heading"><div><p class="eyebrow">{content.flowKicker}</p><h2>{content.flowTitle}</h2></div><div class="section-heading-side"><p>{content.flowIntro}</p></div></div>
+        <div class="architecture-flow-grid">{content.flows.map((flow) => <article class="architecture-flow-card"><span class="flow-index">{flow.index}</span><h3>{flow.title}</h3><p class="architecture-subtitle">{flow.subtitle}</p><p>{flow.detail}</p><div class="flow-tags">{flow.tags.map((tag) => <span>{tag}</span>)}</div></article>)}</div>
+      </section>
+
+      <section class="architecture-decisions section-pad">
+        <div class="section-heading"><div><p class="eyebrow">{content.decisionsKicker}</p><h2>{content.decisionsTitle}</h2></div><div class="section-heading-side"><p>{content.decisionsIntro}</p></div></div>
+        <div class="architecture-decision-grid">{content.decisions.map((decision) => <article class="architecture-decision"><span>{decision.index}</span><h3>{decision.title}</h3><p class="architecture-subtitle">{decision.subtitle}</p><p>{decision.detail}</p></article>)}</div>
+      </section>
+
+      <aside class="architecture-boundary section-pad"><p class="eyebrow">{content.noteKicker}</p><h2>{content.boundaryTitle}</h2><p>{content.boundary}</p><small>{content.sourceNote}</small></aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><img src="/dinx-logo.png" alt="DINX" width="34" height="34" /><span>{footer.footerBrand}</span></div>
+      <p>{footer.footerNote}</p>
+      <p class="footer-curated">{footer.footerCuratedBefore} <a class="footer-flag-link" href="https://github.com/rufl" target="_blank" rel="noreferrer" aria-label={`${footer.footerGithubLabel} — ${footer.footerFlagBrazil}`}><svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={footer.footerFlagBrazil}><rect width="18" height="12" rx="1" fill="#009c3b" /><path d="M9 1.2 16.2 6 9 10.8 1.8 6Z" fill="#ffdf00" /><circle cx="9" cy="6" r="2.35" fill="#002776" /></svg></a> {footer.footerCuratedBetween} <svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={footer.footerFlagPortugal}><rect width="18" height="12" rx="1" fill="#f5f5f5" /><path d="M0 0h7.2v12H0Z" fill="#006600" /><path d="M7.2 0H18v12H7.2Z" fill="#ff0000" /></svg> <a class="footer-flag-link" href="https://github.com/rufl" target="_blank" rel="noreferrer" aria-label={`${footer.footerGithubLabel} — ${footer.footerFlagBrazil}`}><svg class="footer-flag" viewBox="0 0 18 12" role="img" aria-label={footer.footerFlagBrazil}><rect width="18" height="12" rx="1" fill="#009c3b" /><path d="M9 1.2 16.2 6 9 10.8 1.8 6Z" fill="#ffdf00" /><circle cx="9" cy="6" r="2.35" fill="#002776" /></svg></a></p>
+      <div class="footer-links"><a href={githubUrl}><Icon name="github" size={16} />{footer.footerLinks[0]}</a><a href={releaseUrl}>{footer.footerLinks[1]}</a><a href={installUrl}>{footer.footerLinks[2]}</a><a href={architectureHref}>{content.navLabel}</a></div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<script>
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeIcons = document.querySelectorAll('[data-theme-icon]');
+  const syncThemeControl = () => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    themeIcons.forEach((icon) => icon.toggleAttribute('hidden', isDark ? icon.getAttribute('data-theme-icon') === 'light' : icon.getAttribute('data-theme-icon') === 'dark'));
+    const lightLabel = themeToggle?.getAttribute('data-theme-label-light') ?? 'Use light theme';
+    const darkLabel = themeToggle?.getAttribute('data-theme-label-dark') ?? 'Use dark theme';
+    themeToggle?.setAttribute('aria-label', isDark ? lightLabel : darkLabel);
+    themeToggle?.setAttribute('title', isDark ? lightLabel : darkLabel);
+  };
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem('dinx-theme', nextTheme);
+    syncThemeControl();
+  });
+  syncThemeControl();
+</script>
