@@ -24,7 +24,7 @@ const localized = (ptBR: string, ptPT: string, es: string, en: string): LocaleCo
 
 export const tools: Array<{
   name: string;
-  category: string;
+  category: string | string[];
   tag: string;
   mark: string;
   logo: string;
@@ -32,7 +32,7 @@ export const tools: Array<{
 }> = [
   {
     name: 'HopToDesk',
-    category: 'Workflow',
+    category: ['Workflow', 'Web'],
     tag: 'tools',
     mark: 'H',
     logo: '/hoptodesk-icon.png',
@@ -40,7 +40,7 @@ export const tools: Array<{
   },
   {
     name: 'FormPortal',
-    category: 'Workflow',
+    category: ['Workflow', 'Desktop & Tools'],
     tag: 'tools',
     mark: 'F',
     logo: '/formportal-icon.png',
@@ -48,7 +48,7 @@ export const tools: Array<{
   },
   {
     name: 'Craft Launcher',
-    category: '3D',
+    category: ['3D', 'Criação'],
     tag: 'create',
     mark: 'C',
     logo: '/craft-launcher-icon.svg',
@@ -56,7 +56,7 @@ export const tools: Array<{
   },
   {
     name: 'GParted',
-    category: 'Desktop & Tools',
+    category: ['Desktop & Tools', 'Workflow'],
     tag: 'tools',
     mark: 'G',
     logo: '/gparted-icon.svg',
@@ -64,7 +64,7 @@ export const tools: Array<{
   },
   {
     name: 'Octopi',
-    category: 'Desktop & Tools',
+    category: ['Desktop & Tools', 'Workflow'],
     tag: 'tools',
     mark: 'O',
     logo: '/octopi-icon.svg',
@@ -72,7 +72,7 @@ export const tools: Array<{
   },
   {
     name: 'Firewall Config',
-    category: 'Desktop & Tools',
+    category: ['Desktop & Tools', 'Workflow'],
     tag: 'tools',
     mark: 'F',
     logo: '/firewall-config-icon.svg',
@@ -95,7 +95,7 @@ export const tools: Array<{
   { name: 'Ibis Office', category: 'Office', tag: 'work', mark: 'I', logo: '/ibis-office-icon.svg', description: localized('Suite de escritório de código aberto, escrita em Rust e GPUI, para abrir, editar e salvar DOCX, XLSX e PPTX, além de visualizar e editar desenhos do Visio (.vsdx).', 'Suite de escritório de código aberto, escrita em Rust e GPUI, para abrir, editar e guardar DOCX, XLSX e PPTX, além de visualizar e editar desenhos do Visio (.vsdx).', 'Suite ofimática de código abierto, escrita en Rust y GPUI, para abrir, editar y guardar DOCX, XLSX y PPTX, además de visualizar y editar dibujos de Visio (.vsdx).', 'Open-source office suite built with Rust and GPUI for opening, editing and saving DOCX, XLSX and PPTX, plus viewing and editing Visio drawings (.vsdx).') },
   {
     name: 'Godot',
-    category: 'Criação',
+    category: ['Criação', '3D'],
     tag: 'create',
     mark: 'G',
     logo: 'https://cdn.simpleicons.org/godotengine',
@@ -108,7 +108,7 @@ export const tools: Array<{
   },
   {
     name: 'Pixelorama',
-    category: 'Arte',
+    category: ['Arte', 'Criação'],
     tag: 'create',
     mark: 'P',
     logo: '/pixelorama-favicon.ico',
@@ -121,7 +121,7 @@ export const tools: Array<{
   },
   {
     name: 'Vengi VoxEdit',
-    category: '3D',
+    category: ['3D', 'Criação'],
     tag: 'create',
     mark: 'V',
     logo: '/vengi-voxedit-icon.png',
@@ -146,14 +146,18 @@ export const tools: Array<{
     }
   },
   { name: 'BeeModel', category: '3D', tag: 'create', mark: 'B', logo: '/beemodel-icon.png', description: localized('Ferramenta de modelagem 3D enxuta, escrita inteiramente em assembly x86-64, para fluxos de trabalho diretos e de baixo nível.', 'Ferramenta de modelação 3D enxuta, escrita inteiramente em assembly x86-64, para fluxos de trabalho diretos e de baixo nível.', 'Herramienta de modelado 3D ligera, escrita completamente en ensamblador x86-64, para flujos de trabajo directos y de bajo nivel.', 'Lean 3D modeling tool written entirely in x86-64 assembly for direct, low-level workflows.') },
-  { name: 'Krita', category: 'Arte', tag: 'create', mark: 'K', logo: 'https://cdn.simpleicons.org/krita', description: localized('Programa de pintura digital livre e de código aberto, com pincéis, camadas, animação e gestão de recursos.', 'Aplicação de pintura digital livre e de código aberto, com pincéis, camadas, animação e gestão de recursos.', 'Programa de pintura digital libre y de código abierto, con pinceles, capas, animación y gestión de recursos.', 'Free and open-source digital painting program with brushes, layers, animation and resource management.') },
+  {     name: 'Krita',
+    category: ['Arte', 'Criação'], tag: 'create', mark: 'K', logo: 'https://cdn.simpleicons.org/krita', description: localized('Programa de pintura digital livre e de código aberto, com pincéis, camadas, animação e gestão de recursos.', 'Aplicação de pintura digital livre e de código aberto, com pincéis, camadas, animação e gestão de recursos.', 'Programa de pintura digital libre y de código abierto, con pinceles, capas, animación y gestión de recursos.', 'Free and open-source digital painting program with brushes, layers, animation and resource management.') },
   { name: 'Patchy', category: 'Arte', tag: 'tools', mark: 'P', logo: '/patchy-logo-folded.svg', description: localized('Editor de imagens de código aberto focado em compatibilidade com PSD e fluxos de trabalho familiares aos usuários do Adobe Photoshop.', 'Editor de imagens de código aberto focado na compatibilidade com PSD e em fluxos de trabalho familiares aos utilizadores do Adobe Photoshop.', 'Editor de imágenes de código abierto centrado en la compatibilidad con PSD y en flujos de trabajo familiares para usuarios de Adobe Photoshop.', 'Open-source image editor focused on PSD compatibility and workflows familiar to Adobe Photoshop users.') },
   { name: 'Paint.software', category: 'Arte', tag: 'create', mark: 'P', logo: '/paint-software-logo.png', description: localized('Clone de código aberto do Paint.NET para Linux, construído com C++ e Qt6, com camadas, efeitos e ajustes.', 'Clone de código aberto do Paint.NET para Linux, construído com C++ e Qt6, com camadas, efeitos e ajustes.', 'Clon de código abierto de Paint.NET para Linux, construido con C++ y Qt6, con capas, efectos y ajustes.', 'Open-source Paint.NET clone for Linux, built with C++ and Qt6, with layers, effects and adjustments.') },
   { name: 'Amberol', category: 'Áudio', tag: 'sound', mark: 'A', logo: '/amberol-logo.svg', description: localized('Leitor de música simples para ficheiros locais, com interface adaptativa, fila por arrastar e largar, aleatório, repetição e integração MPRIS.', 'Leitor de música simples para ficheiros locais, com interface adaptativa, fila por arrastar e largar, aleatório, repetição e integração MPRIS.', 'Reproductor de música sencillo para archivos locales, con interfaz adaptable, cola mediante arrastrar y soltar, aleatorio, repetición e integración MPRIS.', 'Simple music player for local files with an adaptive UI, drag-and-drop queueing, shuffle, repeat and MPRIS integration.') },
-  { name: 'Tinycorder', category: 'Vídeo', tag: 'media', mark: 'T', logo: '/tinycorder-icon.svg', description: localized('Software livre para gravação e transmissão ao vivo, com cenas, fontes, mixer e controle de produção.', 'Software livre para gravação e transmissão em direto, com cenas, fontes, mixer e controlo de produção.', 'Software libre para grabación y transmisión en directo, con escenas, fontes, mezclador y control de producción.', 'Free and open-source recording and live streaming software with scenes, sources, mixer and production controls.') },
+  {     name: 'Tinycorder',
+    category: ['Vídeo', 'Captura'], tag: 'media', mark: 'T', logo: '/tinycorder-icon.svg', description: localized('Software livre para gravação e transmissão ao vivo, com cenas, fontes, mixer e controle de produção.', 'Software livre para gravação e transmissão em direto, com cenas, fontes, mixer e controlo de produção.', 'Software libre para grabación y transmisión en directo, con escenas, fontes, mezclador y control de producción.', 'Free and open-source recording and live streaming software with scenes, sources, mixer and production controls.') },
   { name: 'Open Audio Editor', category: 'Áudio', tag: 'sound', mark: 'O', logo: 'https://raw.githubusercontent.com/glenwrhodes/open-audio-editor/main/resources/icon-512.png', description: localized('Editor de áudio gratuito e de código aberto para Windows, macOS e Linux. Interface minimalista, edição em waveform e espectro, 31 efeitos, gravação e exportação em diversos formatos (WAV, FLAC, MP3, AAC, Ogg Vorbis, Opus).', 'Éditeur audio gratuit et open-source pour Windows, macOS et Linux. Interface minimaliste, édition en waveform et spectre, 31 effets, enregistrement et exportation dans divers formats (WAV, FLAC, MP3, AAC, Ogg Vorbis, Opus).', 'Editor de audio gratuito y de código abierto para Windows, macOS y Linux. Interfaz minimalista, edición en waveform y espectro, 31 efectos, grabación y exportación en diversos formatos (WAV, FLAC, MP3, AAC, Ogg Vorbis, Opus).', 'Free and open-source audio editor for Windows, macOS and Linux. Minimalist interface, waveform and spectral editing, 31 effects, recording and export to various formats (WAV, FLAC, MP3, AAC, Ogg Vorbis, Opus).') },
-  { name: 'Kdenlive', category: 'Vídeo', tag: 'media', mark: 'K', logo: 'https://cdn.simpleicons.org/kdenlive', description: localized('Editor de vídeo não linear livre, com múltiplas faixas, efeitos, transições, proxies e titulação.', 'Editor de vídeo não linear livre, com múltiplas faixas, efeitos, transições, proxies e titulação.', 'Editor de vídeo no lineal libre, con varias pistas, efectos, transiciones, proxies y títulos.', 'Free non-linear video editor with multi-track timelines, effects, transitions, proxies and titles.') },
-  { name: 'Inkscape', category: 'Arte', tag: 'create', mark: 'I', logo: 'https://cdn.simpleicons.org/inkscape', description: localized('Editor vetorial livre para criar ilustrações, logótipos, diagramas, ícones e tipografia em SVG.', 'Editor vetorial livre para criar ilustrações, logótipos, diagramas, ícones e tipografia em SVG.', 'Editor vectorial libre para crear ilustraciones, logotipos, diagramas, iconos y tipografía en SVG.', 'Free vector graphics editor for SVG illustration, logos, diagrams, icons and typography.') },
+  {     name: 'Kdenlive',
+    category: ['Vídeo', 'Criação'], tag: 'media', mark: 'K', logo: 'https://cdn.simpleicons.org/kdenlive', description: localized('Editor de vídeo não linear livre, com múltiplas faixas, efeitos, transições, proxies e titulação.', 'Editor de vídeo não linear livre, com múltiplas faixas, efeitos, transições, proxies e titulação.', 'Editor de vídeo no lineal libre, con varias pistas, efectos, transiciones, proxies y títulos.', 'Free non-linear video editor with multi-track timelines, effects, transitions, proxies and titles.') },
+  {     name: 'Inkscape',
+    category: ['Arte', 'Criação'], tag: 'create', mark: 'I', logo: 'https://cdn.simpleicons.org/inkscape', description: localized('Editor vetorial livre para criar ilustrações, logótipos, diagramas, ícones e tipografia em SVG.', 'Editor vetorial livre para criar ilustrações, logótipos, diagramas, ícones e tipografia em SVG.', 'Editor vectorial libre para crear ilustraciones, logotipos, diagramas, iconos y tipografía en SVG.', 'Free vector graphics editor for SVG illustration, logos, diagrams, icons and typography.') },
   { name: 'Video Trimmer', category: 'Vídeo', tag: 'media', mark: 'V', logo: '/video-trimmer-icon.svg', description: localized('Aplicação simples para cortar vídeos rapidamente, sem reencodificar o arquivo inteiro.', 'Aplicação simples para cortar vídeos rapidamente, sem recodificar o ficheiro inteiro.', 'Aplicación sencilla para recortar vídeos rápidamente sin recodificar el archivo completo.', 'Simple video trimmer for cutting clips quickly without re-encoding the entire file.') },
   { name: 'qBittorrent', category: 'Workflow', tag: 'tools', mark: 'q', logo: 'https://cdn.simpleicons.org/qbittorrent', description: localized('Cliente BitTorrent livre e de código aberto, escrito em C++ e Qt, com busca, gestão de torrents, RSS, controlo remoto e sem anúncios.', 'Cliente BitTorrent livre e de código aberto, escrito em C++ e Qt, com pesquisa, gestão de torrents, RSS, controlo remoto e sem anúncios.', 'Cliente BitTorrent libre y de código abierto, escrito en C++ y Qt, con búsqueda, gestión de torrents, RSS, control remoto y sin anuncios.', 'Free and open-source BitTorrent client written in C++ and Qt, with search, torrent management, RSS, remote control and no ads.') },
   { name: 'Cine', category: 'Vídeo', tag: 'media', mark: 'C', logo: '/cine-logo.svg', description: localized('Leitor de vídeo com interface limpa e motor de alto desempenho baseado em MPV, com controlo de áudio, legendas, brilho, contraste e zoom.', 'Leitor de vídeo com interface limpa e motor de alto desempenho baseado em MPV, com controlo de áudio, legendas, brilho, contraste e zoom.', 'Reproductor de vídeo con interfaz limpia y motor de alto rendimiento basado en MPV, con controles de audio, subtítulos, brillo, contraste y zoom.', 'Video player with a clean interface and high-performance MPV-based engine, with audio, subtitle, brightness, contrast and zoom controls.') },
@@ -166,7 +170,8 @@ export const tools: Array<{
   { name: 'LocalSend', category: 'Workflow', tag: 'tools', mark: 'L', logo: 'https://cdn.simpleicons.org/localsend', description: localized('Compartilhamento de arquivos livre e multiplataforma na rede local, sem conta, nuvem ou servidor central.', 'Partilha de ficheiros livre e multiplataforma na rede local, sem conta, nuvem ou servidor central.', 'Compartición de archivos libre y multiplataforma en la red local, sin cuenta, nube ni servidor central.', 'Free cross-platform file sharing over the local network, with no account, cloud or central server.') },
    { name: 'Arandu', category: 'AI', tag: 'tools', mark: 'A', logo: '/arandu-logo.png', description: localized('Aplicativo para gerenciar modelos GGUF e iniciar o llama.cpp, com integração ao Hugging Face, monitor de hardware, chat nativo e presets de execução.', 'Aplicação para gerir modelos GGUF e iniciar o llama.cpp, com integração com o Hugging Face, monitorização de hardware, chat nativo e predefinições de execução.', 'Aplicación para gestionar modelos GGUF e iniciar llama.cpp, con integración con Hugging Face, monitorización de hardware, chat nativo y ajustes predefinidos de ejecución.', 'Desktop app for managing GGUF models and launching llama.cpp, with Hugging Face integration, hardware monitoring, native chat and launch presets.') },
   { name: 'Por-AI', category: 'AI', tag: 'tools', mark: 'P', logo: '/por-ai-logo.svg', description: localized('Aplicativo GTK4 para conversar com modelos do OpenRouter e da Maritaca AI, com histórico local, streaming, anexos, multimodalidade e busca na web.', 'Aplicação GTK4 para conversar com modelos do OpenRouter e da Maritaca AI, com histórico local, streaming, anexos, multimodalidade e pesquisa na web.', 'Aplicación GTK4 para chatear con modelos de OpenRouter y Maritaca AI, con historial local, streaming, archivos adjuntos, multimodalidad y búsqueda web.', 'GTK4 app for chatting with OpenRouter and Maritaca AI models, with local history, streaming, attachments, multimodal input and web search.') },
-  { name: 'Atrium', category: 'Web', tag: 'tools', mark: 'T', logo: 'https://github.com/dfuchss/atrium/raw/main/app/src-tauri/icons/src/atrium.svg', description: localized('Agregador de mensagens para desktop, feito com Tauri 2, com serviços isolados, workspaces, notificações e modo local sem conta ou sincronização opcional com servidor Ferdium.', 'Agregador de mensagens para desktop, feito com Tauri 2, com serviços isolados, workspaces, notificações e modo local sem conta ou sincronização opcional com servidor Ferdium.', 'Agregador de mensajes para escritorio, creado con Tauri 2, con servicios aislados, espacios de trabajo, notificaciones, modo local sin cuenta y sincronización opcional con un servidor Ferdium.', 'Lightweight messenger aggregator for desktop, built with Tauri 2, with isolated services, workspaces, notifications, accountless local mode and optional Ferdium server sync.') },
+  {     name: 'Atrium',
+    category: ['Web', 'Workflow'], tag: 'tools', mark: 'T', logo: 'https://github.com/dfuchss/atrium/raw/main/app/src-tauri/icons/src/atrium.svg', description: localized('Agregador de mensagens para desktop, feito com Tauri 2, com serviços isolados, workspaces, notificações e modo local sem conta ou sincronização opcional com servidor Ferdium.', 'Agregador de mensagens para desktop, feito com Tauri 2, com serviços isolados, workspaces, notificações e modo local sem conta ou sincronização opcional com servidor Ferdium.', 'Agregador de mensajes para escritorio, creado con Tauri 2, con servicios aislados, espacios de trabajo, notificaciones, modo local sin cuenta y sincronización opcional con un servidor Ferdium.', 'Lightweight messenger aggregator for desktop, built with Tauri 2, with isolated services, workspaces, notifications, accountless local mode and optional Ferdium server sync.') },
   { name: 'Pori', category: 'Desktop & Tools', tag: 'tools', mark: 'P', logo: '/pori-logo.webp', description: localized('Ferramenta desktop Linux que cria e ativa unidades systemd .mount para montar discos locais de forma persistente, sem editar manualmente o /etc/fstab.', 'Ferramenta desktop Linux que cria e ativa unidades systemd .mount para montar discos locais de forma persistente, sem editar manualmente o /etc/fstab.', 'Herramienta de escritorio Linux que crea y activa unidades systemd .mount para montar discos locales de forma persistente, sin editar manualmente /etc/fstab.', 'Linux desktop tool that creates and enables systemd .mount units for persistent local-disk mounts without manually editing /etc/fstab.') }
 ];
 export const toolFormats = [
@@ -243,7 +248,7 @@ export const toolFormats = [
   { format: 'TORRENT', tool: 'qBittorrent', tone: 'blue' }
 ] as const;
 
-export const toolCategories = [...new Set(tools.map((tool) => tool.category))];
+export const toolCategories = [...new Set(tools.flatMap((tool) => Array.isArray(tool.category) ? tool.category : [tool.category]))];
 
 export const toolCategoryLabels: Record<string, Record<'pt-BR' | 'pt-PT' | 'es' | 'en', string>> = {
   'Desktop & Tools': { 'pt-BR': 'Desktop & Ferramentas', 'pt-PT': 'Desktop & Ferramentas', es: 'Escritorio y herramientas', en: 'Desktop & Tools' },

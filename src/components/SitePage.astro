@@ -157,14 +157,14 @@ const gallery = [
         </div>
         <div class="tool-carousel" data-tool-carousel>
           {tools.map((tool, index) => (
-            <article class:list={['tool-card', `tool-card-${index + 1}`]} data-tool-category={tool.category} data-tool-name={tool.name}>
+            <article class:list={['tool-card', `tool-card-${index + 1}`]} data-tool-category={Array.isArray(tool.category) ? tool.category[0] : tool.category} data-tool-categories={Array.isArray(tool.category) ? tool.category.join('|') : tool.category} data-tool-name={tool.name}>
               <div class="tool-card-head">
                 <span class="tool-logo">
                   {tool.logo === '/dinx-ray-mark.svg'
                     ? <span class="tool-logo-monogram" aria-hidden="true">{tool.mark}</span>
                     : <img src={tool.logo} alt="" width="28" height="28" loading="lazy" />}
                 </span>
-                <span class="tool-category">{toolCategoryLabels[tool.category]?.[locale] ?? tool.category}</span>
+                <span class="tool-category">{(Array.isArray(tool.category) ? tool.category : [tool.category]).map((category) => toolCategoryLabels[category]?.[locale] ?? category).join(' · ')}</span>
                 <span class="tool-arrow"><Icon name="arrow" size={17} /></span>
               </div>
               <div class="tool-card-body">
@@ -252,13 +252,14 @@ const gallery = [
 
 <script>
   const toolCarousel = document.querySelector('[data-tool-carousel]');
-  const toolCards = Array.from(document.querySelectorAll('[data-tool-category]'));
+  const toolCards = Array.from(document.querySelectorAll('[data-tool-categories]'));
   const toolFilters = Array.from(document.querySelectorAll('[data-tool-filter]'));
   const toolStep = () => toolCarousel?.querySelector('.tool-card')?.getBoundingClientRect().width ?? 300;
 
   const filterTools = (category) => {
     toolCards.forEach((card) => {
-      card.hidden = category !== 'all' && card.getAttribute('data-tool-category') !== category;
+      const categories = card.getAttribute('data-tool-categories')?.split('|') ?? [];
+      card.hidden = category !== 'all' && !categories.includes(category);
     });
     toolFilters.forEach((filter) => {
       filter.classList.toggle('active', filter.getAttribute('data-tool-filter') === category);
