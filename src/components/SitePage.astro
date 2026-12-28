@@ -20,6 +20,21 @@ const gallery = [
  alt: copy.galleryAlts[2] }
 
 ];
+const heroSlideTimes = [
+  '18-28-49', '18-29-26', '18-31-23', '18-31-39', '18-32-54', '18-33-44',
+  '18-35-43', '18-36-29', '18-37-12', '18-38-55', '18-39-38', '18-40-22',
+  '18-43-19', '18-43-39', '18-45-33', '18-46-06', '18-47-15', '18-48-33',
+  '18-49-56', '18-50-26', '18-51-55', '18-52-37', '18-55-11', '19-07-15',
+  '19-08-47', '19-09-06'
+];
+const heroSlideImages = heroSlideTimes.map((time) => `/dinx-screenshots/dinx020-2026-12-28-${time}.webp`);
+const carouselText = locale === 'pt-BR'
+  ? { label: 'Capturas da área de trabalho DINX', previous: 'Captura anterior', next: 'Próxima captura', pause: 'Pausar reprodução automática', resume: 'Retomar reprodução automática', imageAlt: 'Captura de tela da área de trabalho DINX e dos aplicativos incluídos.', slide: 'Captura' }
+  : locale === 'pt-PT'
+    ? { label: 'Capturas do ambiente de trabalho DINX', previous: 'Captura anterior', next: 'Captura seguinte', pause: 'Pausar reprodução automática', resume: 'Retomar reprodução automática', imageAlt: 'Captura de ecrã do ambiente de trabalho DINX e das aplicações incluídas.', slide: 'Captura' }
+    : locale === 'es'
+      ? { label: 'Capturas del escritorio DINX', previous: 'Captura anterior', next: 'Siguiente captura', pause: 'Pausar avance automático', resume: 'Reanudar avance automático', imageAlt: 'Captura del escritorio DINX y de las aplicaciones incluidas.', slide: 'Captura' }
+      : { label: 'DINX desktop screenshots', previous: 'Previous screenshot', next: 'Next screenshot', pause: 'Pause slideshow', resume: 'Resume slideshow', imageAlt: 'Screenshot of the DINX desktop and included applications.', slide: 'Screenshot' };
 ---
 <BaseLayout title={copy.title} description={copy.description} lang={copy.lang}>
   <div class="site-shell">
@@ -94,7 +109,18 @@ const gallery = [
             <div class="orb orb-one"></div>
             <div class="orb orb-two"></div>
             <div class="hero-screenshot-frame">
-              <img class="hero-screenshot" src="/dinx-desktop-screenshot.jpg" alt={copy.heroScreenshotAlt} width="1280" height="757" />
+              <div class="hero-carousel" data-hero-carousel data-slide-images={JSON.stringify(heroSlideImages)} role="group" aria-roledescription="carousel" aria-label={carouselText.label} tabindex="0">
+                <img class="hero-screenshot" data-hero-image src={heroSlideImages[0]} alt={carouselText.imageAlt} width="1280" height="800" loading="eager" fetchpriority="high" />
+                <div class="hero-carousel-controls">
+                  <button class="hero-carousel-button" type="button" data-hero-prev aria-label={carouselText.previous}><Icon name="arrow" size={18} /></button>
+                  <button class="hero-carousel-button hero-autoplay-toggle" type="button" data-hero-toggle data-pause-label={carouselText.pause} data-resume-label={carouselText.resume} aria-label={carouselText.pause} aria-pressed="false">
+                    <span data-autoplay-pause><Icon name="pause" size={15} /></span>
+                    <span data-autoplay-play hidden><Icon name="play" size={15} /></span>
+                  </button>
+                  <span class="hero-carousel-count" data-hero-count aria-live="polite" aria-atomic="true">{carouselText.slide} 1 / {heroSlideImages.length}</span>
+                  <button class="hero-carousel-button hero-carousel-next" type="button" data-hero-next aria-label={carouselText.next}><Icon name="arrow" size={18} /></button>
+                </div>
+              </div>
             </div>
             <div class="release-card">
               <div class="release-card-top"><span class="status-pulse"></span><span>{copy.releaseLabel}</span><a href={releaseUrl} aria-label={copy.releaseDetailsLabel}><Icon name="external" size={16} /></a></div>
@@ -295,4 +321,111 @@ const gallery = [
 
   document.querySelector('[data-tool-prev]')?.addEventListener('click', () => toolCarousel?.scrollBy({ left: -(toolStep() + 14), behavior: 'smooth' }));
   document.querySelector('[data-tool-next]')?.addEventListener('click', () => toolCarousel?.scrollBy({ left: toolStep() + 14, behavior: 'smooth' }));
+</script>
+
+<script>
+  const heroCarousel = document.querySelector('[data-hero-carousel]');
+  const heroImage = heroCarousel?.querySelector('[data-hero-image]');
+  const heroCount = heroCarousel?.querySelector('[data-hero-count]');
+  const heroSlides = JSON.parse(heroCarousel?.getAttribute('data-slide-images') ?? '[]');
+  const autoplayToggle = heroCarousel?.querySelector('[data-hero-toggle]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let heroSlideIndex = 0;
+  let manuallyPaused = prefersReducedMotion.matches;
+  let pointerInside = false;
+  let focusWithin = false;
+  let isVisible = false;
+  let autoplayTimer;
+
+  const updateAutoplayControl = () => {
+    if (!autoplayToggle) return;
+    const isPaused = manuallyPaused || prefersReducedMotion.matches;
+    autoplayToggle.setAttribute('aria-label', isPaused ? autoplayToggle.getAttribute('data-resume-label') : autoplayToggle.getAttribute('data-pause-label'));
+    autoplayToggle.setAttribute('aria-pressed', String(isPaused));
+    autoplayToggle.querySelector('[data-autoplay-pause]')?.toggleAttribute('hidden', isPaused);
+    autoplayToggle.querySelector('[data-autoplay-play]')?.toggleAttribute('hidden', !isPaused);
+  };
+
+  const syncAutoplay = () => {
+    window.clearInterval(autoplayTimer);
+    if (manuallyPaused || prefersReducedMotion.matches || pointerInside || focusWithin || document.hidden || !isVisible || heroSlides.length < 2) return;
+    autoplayTimer = window.setInterval(() => showHeroSlide(heroSlideIndex + 1, 'next'), 6200);
+  };
+
+  const showHeroSlide = (nextIndex, direction = 'next') => {
+    if (!heroCarousel || !heroImage || heroSlides.length === 0) return;
+    heroSlideIndex = (nextIndex + heroSlides.length) % heroSlides.length;
+    heroImage.src = heroSlides[heroSlideIndex];
+    if (heroCount) heroCount.textContent = `${heroCount.textContent.split(' ')[0]} ${heroSlideIndex + 1} / ${heroSlides.length}`;
+    heroCarousel.dataset.direction = direction;
+    heroCarousel.classList.remove('is-transitioning');
+    void heroImage.offsetWidth;
+    heroCarousel.classList.add('is-transitioning');
+    const warmImage = new Image();
+    warmImage.src = heroSlides[(heroSlideIndex + 1) % heroSlides.length];
+    syncAutoplay();
+  };
+
+  const moveHeroSlide = (direction) => {
+    const nextDirection = direction < 0 ? 'previous' : 'next';
+    showHeroSlide(heroSlideIndex + direction, nextDirection);
+  };
+
+  heroCarousel?.querySelector('[data-hero-prev]')?.addEventListener('click', () => moveHeroSlide(-1));
+  heroCarousel?.querySelector('[data-hero-next]')?.addEventListener('click', () => moveHeroSlide(1));
+  autoplayToggle?.addEventListener('click', () => {
+    manuallyPaused = !manuallyPaused;
+    if (!manuallyPaused) {
+      pointerInside = false;
+      focusWithin = false;
+    }
+    updateAutoplayControl();
+    syncAutoplay();
+  });
+  heroCarousel?.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') {
+      pointerInside = true;
+      syncAutoplay();
+    }
+  });
+  heroCarousel?.addEventListener('pointerleave', () => {
+    pointerInside = false;
+    syncAutoplay();
+  });
+  heroCarousel?.addEventListener('focusin', () => {
+    focusWithin = true;
+    syncAutoplay();
+  });
+  heroCarousel?.addEventListener('focusout', (event) => {
+    if (!heroCarousel.contains(event.relatedTarget)) {
+      focusWithin = false;
+      syncAutoplay();
+    }
+  });
+  heroCarousel?.addEventListener('keydown', (event) => {
+    if (event.target !== heroCarousel) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      moveHeroSlide(-1);
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      moveHeroSlide(1);
+    }
+  });
+  document.addEventListener('visibilitychange', syncAutoplay);
+  prefersReducedMotion.addEventListener('change', () => {
+    updateAutoplayControl();
+    syncAutoplay();
+  });
+  if ('IntersectionObserver' in window && heroCarousel) {
+    new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      syncAutoplay();
+    }, { threshold: 0.15 }).observe(heroCarousel);
+  } else {
+    isVisible = true;
+  }
+  updateAutoplayControl();
+  syncAutoplay();
 </script>
