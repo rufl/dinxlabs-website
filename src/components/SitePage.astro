@@ -456,7 +456,6 @@ const galleryCarouselText = locale === 'pt-BR'
   const galleryStep = 360 / galleryCards.length;
   let galleryIndex = 0;
   let galleryManuallyPaused = prefersReducedMotion.matches;
-  let galleryPointerInside = false;
   let galleryFocusWithin = false;
   let galleryVisible = false;
   let galleryTimer;
@@ -473,7 +472,7 @@ const galleryCarouselText = locale === 'pt-BR'
 
   const syncGalleryAutoplay = () => {
     window.clearInterval(galleryTimer);
-    if (galleryManuallyPaused || prefersReducedMotion.matches || galleryPointerInside || galleryFocusWithin || document.hidden || !galleryVisible || galleryCards.length < 2) return;
+    if (galleryManuallyPaused || prefersReducedMotion.matches || galleryFocusWithin || document.hidden || !galleryVisible || galleryCards.length < 2) return;
     galleryTimer = window.setInterval(() => moveGallery(1), 5600);
   };
 
@@ -507,20 +506,9 @@ const galleryCarouselText = locale === 'pt-BR'
   galleryToggle?.addEventListener('click', () => {
     galleryManuallyPaused = !galleryManuallyPaused;
     if (!galleryManuallyPaused) {
-      galleryPointerInside = false;
       galleryFocusWithin = false;
     }
     updateGalleryAutoplayControl();
-    syncGalleryAutoplay();
-  });
-  galleryCarousel?.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') {
-      galleryPointerInside = true;
-      syncGalleryAutoplay();
-    }
-  });
-  galleryCarousel?.addEventListener('pointerleave', () => {
-    galleryPointerInside = false;
     syncGalleryAutoplay();
   });
   galleryCarousel?.addEventListener('focusin', () => {
