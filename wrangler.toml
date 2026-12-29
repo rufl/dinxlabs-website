@@ -3,11 +3,13 @@
 name = "dinxlabs-website"
 compatibility_date = "2026-12-20"
 workers_dev = true
+main = "src/worker.ts"
 # Required by Cloudflare Workers Builds' isolated branch-preview command.
 previews = {}
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 
 # Explicit target for manual review deployments; never uses production routes.

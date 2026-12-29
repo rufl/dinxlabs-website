@@ -38,8 +38,17 @@ For the separate public review Worker, use
 That environment targets `dinxlabs-website-preview-6075d325` and declares no
 custom-domain routes or production bindings.
 
-The existing `/dinxadm/` source is retained but its CMS authentication is not
-configured. Those files were not part of the recovered production deployment.
+The Decap CMS admin is available at `/dinxadm/`. It edits the full localized
+homepage, architecture page, and changelog data in `src/content/`; changes are
+committed to `main` and trigger the production build.
+
+GitHub OAuth uses the Cloudflare Worker routes `/auth` and `/callback`. Create
+a GitHub OAuth App with callback URL `https://dinxlabs.org/callback`, then add
+`GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` as encrypted production Worker
+secrets in Cloudflare. Do not put either value in this repository. Only GitHub
+accounts with write access to `rufl/dinxlabs-website` can publish CMS changes.
+The OAuth app must be configured before CMS sign-in works. The CMS edits
+structured JSON in code fields, so preserve valid JSON when publishing.
 
 ## Routes
 

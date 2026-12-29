@@ -1,49 +1,37 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: rufl/dinxlabs-website
   branch: main
+  base_url: https://dinxlabs.org
+  auth_endpoint: auth
 
-# Folder to upload media files from Image picker
-media_folder: "public"
+media_folder: public/uploads
+public_folder: /uploads
 
-# Base path for uploaded media files. We want images to be accessible via
-# deployed URL, so we leave this as "/"
-public_folder: "/"
-
-# Publicly readable folder
 collections:
-  - name: "pages"
-    label: "Pages"
-    folder: "src/content/pages"
-    create: true
-    slug: "{{slug}}"
+  - name: site-copy
+    label: Page copy — home, navigation, and app catalog
+    files:
+      - name: site-copy
+        label: All homepage copy (four locales)
+        file: src/content/site-copy.json
+        fields:
+          - { label: Editable JSON, name: content, widget: code, default_language: json }
 
-    fields:
-      - {label: "Title", name: "title", widget: "string"}
-      - {label: "Description", name: "description", widget: "text"}
-      - {label: "Date", name: "date", widget: "date"}
-      - {label: "Layout", name: "layout", widget: "hidden", default: "default"}
-      - {label: "Body", name: "body", widget: "markdown"}
+  - name: architecture-copy
+    label: Page copy — architecture
+    files:
+      - name: architecture-copy
+        label: Architecture copy (four locales)
+        file: src/content/architecture-copy.json
+        fields:
+          - { label: Editable JSON, name: content, widget: code, default_language: json }
 
-  - name: "tools"
-    label: "Tools"
-    folder: "src/content/tools"
-    create: true
-    slug: "{{slug}}"
-
-    fields:
-      - {label: "Name", name: "name", widget: "string"}
-      - {label: "Category", name: "category", widget: "select", options: ["Calamares", "Docker", "Kubernetes", "Python", "Rust", "Go", "Bash"]}
-      - {label: "Description", name: "description", widget: "text"}
-      - {label: "URL", name: "url", widget: "string"}
-      - {label: "Tags", name: "tags", widget: "list", required: false}
-
-  - name: "gallery"
-    label: "Gallery"
-    folder: "public/gallery"
-    create: true
-    slug: "{{slug}}"
-
-    fields:
-      - {label: "Title", name: "title", widget: "string"}
-      - {label: "Description", name: "description", widget: "text"}
-      - {label: "Image", name: "image", widget: "image"}
+  - name: changelog
+    label: Page copy — changelog and releases
+    files:
+      - name: changelog
+        label: Changelog copy, releases, and metadata
+        file: src/content/changelog.json
+        fields:
+          - { label: Editable JSON, name: content, widget: code, default_language: json }
