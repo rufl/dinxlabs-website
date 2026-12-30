@@ -16,7 +16,7 @@ collections:
         label: All homepage copy (four locales)
         file: src/content/site-copy.json
         fields:
-          - { label: Editable JSON, name: content, widget: code, default_language: json }
+          - { label: Editable JSON, name: content, widget: code, default_language: json, output_code_only: true }
 
   - name: architecture-copy
     label: Page copy — architecture
@@ -25,7 +25,7 @@ collections:
         label: Architecture copy (four locales)
         file: src/content/architecture-copy.json
         fields:
-          - { label: Editable JSON, name: content, widget: code, default_language: json }
+          - { label: Editable JSON, name: content, widget: code, default_language: json, output_code_only: true }
 
   - name: changelog
     label: Page copy — changelog and releases
@@ -34,4 +34,4 @@ collections:
         label: Changelog copy, releases, and metadata
         file: src/content/changelog.json
         fields:
-          - { label: Editable JSON, name: content, widget: code, default_language: json }
+          - { label: Editable JSON, name: content, widget: code, default_language: json, output_code_only: true }
